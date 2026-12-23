@@ -7,7 +7,23 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
 from pathlib import Path
+
+
+def validate_path(p: Path | str | None) -> Path | None:
+    if p is None:
+        return None
+    resolved = Path(p).resolve()
+    allowed_roots = [
+        Path(__file__).resolve().parent.parent,
+        Path("/content").resolve(),
+        Path(tempfile.gettempdir()).resolve(),
+        Path("/tmp").resolve(),
+    ]
+    if not any(resolved.is_relative_to(root) for root in allowed_roots):
+        raise ValueError(f"Path outside allowed directories (mission folder or /content): {p}")
+    return resolved
 
 # Ensure lib in path for latest_checkpoint
 repo_root = Path(__file__).resolve().parent.parent
@@ -25,6 +41,19 @@ def main() -> None:
     parser.add_argument("--heartbeat", type=Path, help="Path to heartbeat json file")
     parser.add_argument("--dry-run", action="store_true", help="Print resolved settings and exit without importing torch")
     args = parser.parse_args()
+
+    if args.config:
+        args.config = validate_path(args.config)
+    if args.train:
+        args.train = validate_path(args.train)
+    if args.eval:
+        args.eval = validate_path(args.eval)
+    if args.output_dir:
+        args.output_dir = validate_path(args.output_dir)
+    if args.heartbeat:
+        args.heartbeat = validate_path(args.heartbeat)
+    if args.resume_from and args.resume_from not in ("auto", "none"):
+        validate_path(args.resume_from)
 
     config_path: Path = args.config
     config = {}
@@ -104,8 +133,9 @@ def main() -> None:
 
     # Load datasets
     def load_jsonl_dataset(path: Path) -> list[dict]:
+        path = validate_path(path)
         rows = []
-        if path.exists():
+        if path and path.exists():
             for line in path.read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     try:

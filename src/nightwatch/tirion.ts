@@ -39,7 +39,7 @@ function diff(before: Snapshot, after: Snapshot): string[] {
   const changed = new Set<string>();
   for (const [file, entry] of after) if (before.get(file)?.hash !== entry.hash) changed.add(file);
   for (const file of before.keys()) if (!after.has(file)) changed.add(file);
-  return [...changed].map((file) => relative(PROJECT_ROOT, file)).sort();
+  return [...changed].map((file) => relative(PROJECT_ROOT, file)).sort((a, b) => a.localeCompare(b));
 }
 
 function restore(before: Snapshot, after: Snapshot): void {

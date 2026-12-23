@@ -9,8 +9,18 @@ export function extractJsonObject(text: string): Record<string, JsonValue> | und
   const trimmed = text.trim();
   candidates.add(trimmed);
 
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);
-  if (fenced?.[1]) candidates.add(fenced[1].trim());
+  const startFence = trimmed.indexOf("```");
+  if (startFence !== -1) {
+    const contentStart = startFence + 3;
+    const endFence = trimmed.indexOf("```", contentStart);
+    if (endFence !== -1) {
+      let block = trimmed.slice(contentStart, endFence);
+      if (block.toLowerCase().startsWith("json")) {
+        block = block.slice(4);
+      }
+      candidates.add(block.trim());
+    }
+  }
 
   const first = trimmed.indexOf("{");
   const last = trimmed.lastIndexOf("}");

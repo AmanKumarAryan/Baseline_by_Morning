@@ -5,13 +5,13 @@ set -u
 UNIT=nightwatch-alarm
 cd "$(dirname "$0")/.."
 
-if [ "${1:-}" = "stop" ]; then
+if [[ "${1:-}" == "stop" ]]; then
   systemctl --user stop "$UNIT" 2>/dev/null
   echo "alarm stopped"
   exit 0
 fi
 
-if [ "${1:-}" = "start" ]; then
+if [[ "${1:-}" == "start" ]]; then
   REASON="${2:-NightWatch run needs you}"
   printf '%s %s\n' "$(date -u +%FT%TZ)" "$REASON" >> .cache/alarm.log
   systemctl --user is-active --quiet "$UNIT" && { echo "alarm already ringing"; exit 0; }

@@ -8,7 +8,23 @@ import argparse
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
+
+
+def validate_path(p: Path | str | None) -> Path | None:
+    if p is None:
+        return None
+    resolved = Path(p).resolve()
+    allowed_roots = [
+        Path(__file__).resolve().parent.parent,
+        Path("/content").resolve(),
+        Path(tempfile.gettempdir()).resolve(),
+        Path("/tmp").resolve(),
+    ]
+    if not any(resolved.is_relative_to(root) for root in allowed_roots):
+        raise ValueError(f"Path outside allowed directories (mission folder or /content): {p}")
+    return resolved
 
 
 def evaluate_predictions(pred_rows: list[dict], gold_rows: list[dict]) -> dict:
@@ -91,6 +107,17 @@ def main() -> None:
     parser.add_argument("--config", type=Path, help="Path to train config json")
     parser.add_argument("--out", type=Path, help="Output path for generated predictions jsonl")
     args = parser.parse_args()
+
+    if args.predictions:
+        args.predictions = validate_path(args.predictions)
+    if args.gold:
+        args.gold = validate_path(args.gold)
+    if args.checkpoint:
+        validate_path(args.checkpoint)
+    if args.config:
+        args.config = validate_path(args.config)
+    if args.out:
+        args.out = validate_path(args.out)
 
     gold_path: Path = args.gold
     gold_rows = []
