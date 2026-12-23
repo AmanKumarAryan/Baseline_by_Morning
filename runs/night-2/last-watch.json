@@ -1,0 +1,11 @@
+{
+  "eventId": "ev-9",
+  "status": "budget_exhausted",
+  "signature": "deadline",
+  "attempt": 6,
+  "step": 0,
+  "checkpoints": [],
+  "evals": [],
+  "logTail": "",
+  "evidence": ""
+}

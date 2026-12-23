@@ -1,0 +1,763 @@
+{
+  "runId": "submission-night-9",
+  "startedAt": "2026-12-22T14:08:44.607Z",
+  "deadlineAt": "2026-12-22T21:08:44.607Z",
+  "build": {
+    "data_gate": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    },
+    "trainer": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    }
+  },
+  "tirionCalls": 0,
+  "config": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_seq_len": 512,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "num_train_epochs": 2,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "bf16": false,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "logging_steps": 1,
+    "eval_steps": 25,
+    "save_steps": 5,
+    "save_total_limit": 2,
+    "seed": 42
+  },
+  "configHistory": [],
+  "attempts": [
+    {
+      "n": 1,
+      "startedAt": "2026-12-22T14:12:34.067Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 512,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": false,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "logging_steps": 1,
+        "eval_steps": 25,
+        "save_steps": 5,
+        "save_total_limit": 2,
+        "seed": 42
+      },
+      "purpose": "initial run with the handed-over config",
+      "endedAt": "2026-12-22T14:23:54.440Z",
+      "outcome": "replaced"
+    },
+    {
+      "n": 2,
+      "startedAt": "2026-12-22T14:23:54.440Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 512,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": false,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "logging_steps": 1,
+        "eval_steps": 25,
+        "save_steps": 5,
+        "save_total_limit": 2,
+        "seed": 42
+      },
+      "purpose": "resume on a new GPU session after session_lost",
+      "endedAt": "2026-12-22T18:24:28.127Z",
+      "outcome": "replaced"
+    },
+    {
+      "n": 3,
+      "startedAt": "2026-12-22T18:24:28.128Z",
+      "outputDir": "/content/run/out-3",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 512,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": false,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "logging_steps": 1,
+        "eval_steps": 25,
+        "save_steps": 5,
+        "save_total_limit": 2,
+        "seed": 42
+      },
+      "purpose": "relaunch after crash:killed",
+      "endedAt": "2026-12-22T20:24:02.080Z",
+      "outcome": "stopped at morning"
+    }
+  ],
+  "maxStepSeen": 410,
+  "synced": [
+    {
+      "attempt": 2,
+      "name": "checkpoint-330",
+      "step": 330,
+      "localPath": "runs/submission-night-9/checkpoints/a2-checkpoint-330.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-360",
+      "step": 360,
+      "localPath": "runs/submission-night-9/checkpoints/a2-checkpoint-360.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-5",
+      "step": 5,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-5.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-45",
+      "step": 45,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-45.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-110",
+      "step": 110,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-110.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-135",
+      "step": 135,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-135.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-170",
+      "step": 170,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-170.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-200",
+      "step": 200,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-200.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-235",
+      "step": 235,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-235.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-265",
+      "step": 265,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-265.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-295",
+      "step": 295,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-295.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-320",
+      "step": 320,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-320.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-350",
+      "step": 350,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-350.tar"
+    },
+    {
+      "attempt": 3,
+      "name": "checkpoint-390",
+      "step": 390,
+      "localPath": "runs/submission-night-9/checkpoints/a3-checkpoint-390.tar"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-1",
+      "at": "2026-12-22T14:11:26.631Z",
+      "kind": "data_malformed_rows",
+      "detail": "57 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-2",
+      "at": "2026-12-22T14:11:26.632Z",
+      "kind": "data_schema_drift",
+      "detail": "82 rows",
+      "action": "normalized",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-3",
+      "at": "2026-12-22T14:11:26.632Z",
+      "kind": "data_eval_leakage",
+      "detail": "14 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-4",
+      "at": "2026-12-22T14:23:07.041Z",
+      "kind": "session_lost",
+      "step": 0,
+      "detail": "colab exec gave no result (exit 1, timed out): …    │\n│   328 │   │   while True:                                                    │\n│ ❱ 329 │   │   │   msg = next_message(client.get_iopub_msg, \"output\")         │\n│   330 │   │   │   output_hook(msg)                                           │\n│   331 │   │   │   if (                                                       │\n│   332 │   │   │   │   msg[\"header\"][\"msg_type\"] == \"status\"                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/l",
+      "action": "new_session",
+      "outcome": "attempt 2 started"
+    },
+    {
+      "id": "inc-5",
+      "at": "2026-12-22T14:53:11.654Z",
+      "kind": "session_lost",
+      "step": 0,
+      "detail": "colab exec gave no result (exit 1, timed out): …    │\n│   328 │   │   while True:                                                    │\n│ ❱ 329 │   │   │   msg = next_message(client.get_iopub_msg, \"output\")         │\n│   330 │   │   │   output_hook(msg)                                           │\n│   331 │   │   │   if (                                                       │\n│   332 │   │   │   │   msg[\"header\"][\"msg_type\"] == \"status\"                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/l",
+      "action": "new_session",
+      "outcome": "continue"
+    },
+    {
+      "id": "inc-6",
+      "at": "2026-12-22T15:30:36.099Z",
+      "kind": "session_lost",
+      "step": 361,
+      "detail": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/webso",
+      "action": "new_session",
+      "outcome": "upload of /home/spidysenpai/Documents/Hackathon/baseline-by-morning/runs/submission-night-9/mission.tar.gz failed: [colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))\n"
+    },
+    {
+      "id": "inc-7",
+      "at": "2026-12-22T15:45:08.856Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/webso",
+      "action": "new_session",
+      "outcome": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/websocket/_core.py:636 in _send                                    │\n│                                                                              │\n│   633 │                                              "
+    },
+    {
+      "id": "inc-8",
+      "at": "2026-12-22T15:59:28.835Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/webso",
+      "action": "cooldown",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-9",
+      "at": "2026-12-22T16:10:57.728Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.\n\n",
+      "action": "new_session",
+      "outcome": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/websocket/_core.py:636 in _send                                    │\n│                                                                              │\n│   633 │                                              "
+    },
+    {
+      "id": "inc-10",
+      "at": "2026-12-22T16:25:30.699Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/webso",
+      "action": "new_session",
+      "outcome": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/websocket/_core.py:636 in _send                                    │\n│                                                                              │\n│   633 │                                              "
+    },
+    {
+      "id": "inc-11",
+      "at": "2026-12-22T16:38:13.867Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/webso",
+      "action": "new_session",
+      "outcome": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/websocket/_core.py:636 in _send                                    │\n│                                                                              │\n│   633 │                                              "
+    },
+    {
+      "id": "inc-12",
+      "at": "2026-12-22T16:50:34.684Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/webso",
+      "action": "cooldown",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-13",
+      "at": "2026-12-22T17:11:21.268Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-14",
+      "at": "2026-12-22T17:54:36.042Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "upload of /home/spidysenpai/Documents/Hackathon/baseline-by-morning/runs/submission-night-9/checkpoints/a2-checkpoint-360.tar failed: [colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))\n"
+    },
+    {
+      "id": "inc-15",
+      "at": "2026-12-22T17:58:12.794Z",
+      "kind": "crash:killed",
+      "step": 0,
+      "detail": "",
+      "action": "cooldown",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-16",
+      "at": "2026-12-22T18:08:38.924Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.\n\n",
+      "action": "new_session",
+      "outcome": "upload of /home/spidysenpai/Documents/Hackathon/baseline-by-morning/runs/submission-night-9/checkpoints/a2-checkpoint-360.tar failed: [colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))\n"
+    },
+    {
+      "id": "inc-17",
+      "at": "2026-12-22T18:24:28.127Z",
+      "kind": "crash:killed",
+      "step": 0,
+      "detail": "",
+      "action": "relaunch",
+      "outcome": "attempt 3 started"
+    },
+    {
+      "id": "inc-18",
+      "at": "2026-12-22T19:30:11.459Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.\n\n",
+      "action": "cooldown",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-19",
+      "at": "2026-12-22T19:40:32.839Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-20",
+      "at": "2026-12-22T20:02:40.051Z",
+      "kind": "session_lost",
+      "step": 410,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-21",
+      "at": "2026-12-22T20:24:02.080Z",
+      "kind": "budget_exhausted",
+      "step": 410,
+      "detail": "",
+      "action": "finish",
+      "outcome": "finish"
+    }
+  ],
+  "relaunchCounts": {
+    "session_lost": 2,
+    "gpu_unavailable": 0,
+    "crash:killed": 1
+  },
+  "eventSeq": 22,
+  "applied": {
+    "ev-1": {
+      "eventId": "ev-1",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost due to Colab timeout with no code bug, OOM, or config issue detected. Restarting the session will resume training from its previous state.",
+      "changes": {},
+      "done": false,
+      "attempt": 2,
+      "restoredFrom": null
+    },
+    "ev-2": {
+      "eventId": "ev-2",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost; starting a new GPU session to resume training.",
+      "changes": {},
+      "done": false,
+      "falseAlarm": true,
+      "note": "session still exists and attempt 2 wrote a heartbeat 2s ago at step 177; left it running"
+    },
+    "ev-3": {
+      "eventId": "ev-3",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Training is running normally with healthy progress; no intervention needed.",
+      "changes": {},
+      "done": false
+    },
+    "ev-4": {
+      "eventId": "ev-4",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost; initiating a new GPU session to resume training. Relaunch count for session_lost is 1/3, with ~5.65 hours remaining.",
+      "changes": {},
+      "done": false,
+      "error": "upload of /home/spidysenpai/Documents/Hackathon/baseline-by-morning/runs/submission-night-9/mission.tar.gz failed: [colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))\n",
+      "note": "action failed; the next watch will see the result"
+    },
+    "ev-5": {
+      "eventId": "ev-5",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost; restarting training on a new Colab GPU session.",
+      "changes": {},
+      "done": false,
+      "error": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/websocket/_core.py:636 in _send                                    │\n│                                                                              │\n│   633 │                                              ",
+      "note": "action failed; the next watch will see the result"
+    },
+    "ev-6": {
+      "eventId": "ev-6",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost incident has already been relaunched 3 times; pausing before retry to avoid repeated failures.",
+      "changes": {},
+      "done": false,
+      "cooldownMin": 10,
+      "until": "2026-12-22T16:09:28.835Z"
+    },
+    "ev-7": {
+      "eventId": "ev-7",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost; starting a new Colab GPU session to resume training from the last checkpoint.",
+      "changes": {},
+      "done": false,
+      "error": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/websocket/_core.py:636 in _send                                    │\n│                                                                              │\n│   633 │                                              ",
+      "note": "action failed; the next watch will see the result"
+    },
+    "ev-8": {
+      "eventId": "ev-8",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost due to Colab websocket/connection issue evidenced by exit 1 in websocket _send. Starting a new session to resume training. 4.76 hours remaining with only 1 session_lost relaunch so far (threshold 3), so retrying is appropriate. Previous new_session attempts had mixed outcomes but infrastructure issues often resolve with fresh sessions.",
+      "changes": {},
+      "done": false,
+      "error": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/websocket/_core.py:636 in _send                                    │\n│                                                                              │\n│   633 │                                              ",
+      "note": "action failed; the next watch will see the result"
+    },
+    "ev-9": {
+      "eventId": "ev-9",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost due to Colab network connectivity issues (upload timeout and websocket errors). Launching a new GPU session to resume training from checkpoint-360.",
+      "changes": {},
+      "done": false,
+      "error": "colab exec gave no result (exit 1): …hile data:                                                │\n│ ❱ 378 │   │   │   │   bytes_sent = self._send(data)                          │\n│   379 │   │   │   │   data = data[bytes_sent:]                               │\n│   380 │   │                                                                  │\n│   381 │   │   return length                                                  │\n│                                                                              │\n│ /home/spidysenpai/.local/share/uv/tools/google-colab-cli/lib/python3.14/site │\n│ -packages/websocket/_core.py:636 in _send                                    │\n│                                                                              │\n│   633 │                                              ",
+      "note": "action failed; the next watch will see the result"
+    },
+    "ev-10": {
+      "eventId": "ev-10",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "session_lost incident kind has already had 3 relaunches; stopping to allow the crew to pause before retrying",
+      "changes": {},
+      "done": false,
+      "cooldownMin": 20,
+      "until": "2026-12-22T17:10:34.684Z"
+    },
+    "ev-11": {
+      "eventId": "ev-11",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost; resuming on a new Colab GPU session to continue training.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 30,
+      "until": "2026-12-22T17:54:21.404Z"
+    },
+    "ev-12": {
+      "eventId": "ev-12",
+      "status": "cooling_down",
+      "signature": "cooldown",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The crew is in a cooldown pause; continuing will resume training after the pause.",
+      "changes": {},
+      "done": false
+    },
+    "ev-13": {
+      "eventId": "ev-13",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost; launching a new Colab session to resume training.",
+      "changes": {},
+      "done": false,
+      "error": "upload of /home/spidysenpai/Documents/Hackathon/baseline-by-morning/runs/submission-night-9/checkpoints/a2-checkpoint-360.tar failed: [colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))\n",
+      "note": "action failed; the next watch will see the result"
+    },
+    "ev-14": {
+      "eventId": "ev-14",
+      "status": "crashed",
+      "signature": "killed",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost incident has occurred 2 times already; stopping to allow crew pause before retry.",
+      "changes": {},
+      "done": false,
+      "cooldownMin": 10,
+      "until": "2026-12-22T18:08:12.794Z"
+    },
+    "ev-15": {
+      "eventId": "ev-15",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost twice before; relaunching on a new Colab session gives the best chance to resume training before the night ends.",
+      "changes": {},
+      "done": false,
+      "error": "upload of /home/spidysenpai/Documents/Hackathon/baseline-by-morning/runs/submission-night-9/checkpoints/a2-checkpoint-360.tar failed: [colab] Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))\n",
+      "note": "action failed; the next watch will see the result"
+    },
+    "ev-16": {
+      "eventId": "ev-16",
+      "status": "crashed",
+      "signature": "killed",
+      "action": "relaunch",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The run was killed with no OOM evidence; relaunching on a new GPU session should resume training. No config changes needed.",
+      "changes": {},
+      "done": false,
+      "attempt": 3,
+      "resumeFrom": "none"
+    },
+    "ev-17": {
+      "eventId": "ev-17",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Training progressing well with decreasing loss (0.6188 at step 112) and eval losses (0.716 at step 100). GPU at 59% utilization, signature healthy. No configuration changes needed.",
+      "changes": {},
+      "done": false
+    },
+    "ev-18": {
+      "eventId": "ev-18",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Training is running healthy with decreasing eval losses (0.689 at step 125 to 0.629 at step 250). GPU utilization at 60% with 11305/15360 MB memory used. No failure signature detected. Status is 'running' with 2.02 hours remaining.",
+      "changes": {},
+      "done": false
+    },
+    "ev-19": {
+      "eventId": "ev-19",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "session_lost has already occurred 3 times in a row (relaunchCounts.session_lost: 3); retrying immediately would likely fail again, so the crew will pause before the next attempt.",
+      "changes": {},
+      "done": false,
+      "cooldownMin": 10,
+      "until": "2026-12-22T19:40:11.459Z"
+    },
+    "ev-20": {
+      "eventId": "ev-20",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost; restarting Colab session to resume training.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 20,
+      "until": "2026-12-22T20:01:57.109Z"
+    },
+    "ev-21": {
+      "eventId": "ev-21",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The Colab session 'nightwatch' was not found, indicating the session was lost externally. Starting a new session allows training to continue from the latest checkpoint (attempt 3, step 410) without a full restart.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 30,
+      "until": "2026-12-22T20:23:44.607Z"
+    },
+    "ev-22": {
+      "eventId": "ev-22",
+      "status": "budget_exhausted",
+      "signature": "deadline",
+      "action": "finish",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Training budget exhausted; finishing the run.",
+      "changes": {},
+      "done": true
+    }
+  },
+  "comparisonLaunched": false,
+  "finished": true,
+  "plan": "MODEL_UNAVAILABLE",
+  "dataReport": {
+    "total": 3011,
+    "kept": 2954,
+    "quarantined": 57,
+    "normalized": 82,
+    "duplicates": 0,
+    "leaked": 14,
+    "longest_kept_chars": 119946
+  },
+  "session": {
+    "name": "nightwatch",
+    "gpu": "Tesla T4",
+    "vramGb": 14.6,
+    "bf16": true,
+    "readyAt": "2026-12-22T18:23:19.586Z"
+  },
+  "cooldowns": 3,
+  "cooldownUntil": "2026-12-22T20:23:44.607Z",
+  "lastHeartbeat": {
+    "ts": 1797967603.5529575,
+    "step": 391,
+    "loss": 0.4977686405181885,
+    "learning_rate": 0.00009627651817413604,
+    "epoch": 1.0568720379146919,
+    "gpu_mem_gb": 3.37
+  },
+  "evaluation": {
+    "evaluated": false,
+    "scores": [
+      {
+        "attempt": 3,
+        "evaluated": false,
+        "reason": "no GPU for the morning evaluation: [colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capa"
+      }
+    ],
+    "reason": "no checkpoint could be scored"
+  },
+  "reportPath": "runs/submission-night-9/morning-report.md"
+}

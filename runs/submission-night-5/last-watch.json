@@ -1,0 +1,11 @@
+{
+  "eventId": "ev-30",
+  "status": "session_lost",
+  "signature": "session_lost",
+  "attempt": 1,
+  "step": 0,
+  "checkpoints": [],
+  "evals": [],
+  "logTail": "",
+  "evidence": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"
+}

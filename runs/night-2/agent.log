@@ -1,0 +1,100 @@
+2026-12-19T13:37:37.512Z  night.started        budgetHours=6.5 deadlineAt=2026-12-19T20:07:37.509Z rawRows=3011
+2026-12-19T13:38:59.500Z  plan.recorded        chars=2315
+2026-12-19T13:38:59.700Z  tirion.started       task=data_gate label=01-data_gate model=google/gemini-3.6-flash
+2026-12-19T13:51:36.716Z  tirion.model_exhausted model=gemini-3.6-flash next=gemini-3.5-flash-lite
+2026-12-19T13:51:36.716Z  tirion.started       task=data_gate label=01-data_gate model=google/gemini-3.5-flash-lite
+2026-12-19T13:51:58.656Z  tirion.finished      task=data_gate sessionId=sess_e27768a3894d2473 model=gemini-3.5-flash-lite exitCode=0 outcome=completed timedOut=false durationSec=22 toolCalls=8 costUsd=0.0214 changedFiles=["mission/work/data_gate.py"]
+2026-12-19T13:51:58.909Z  contract_tests       stage=data_gate passed=true pass=1
+2026-12-19T13:51:59.046Z  incident             id=inc-1 kind=data_malformed_rows detail=57 rows
+2026-12-19T13:51:59.046Z  incident             id=inc-2 kind=data_schema_drift detail=82 rows
+2026-12-19T13:51:59.046Z  incident             id=inc-3 kind=data_eval_leakage detail=14 rows
+2026-12-19T13:51:59.047Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-19T13:51:59.143Z  tirion.started       task=trainer label=02-trainer model=google/gemini-3.5-flash-lite
+2026-12-19T14:04:09.010Z  tirion.failed        task=trainer sessionId=sess_b8e6653a51698880 model=gemini-3.5-flash-lite exitCode=1 outcome=incomplete timedOut=false durationSec=730 toolCalls=81 costUsd=0.2006 changedFiles=["mission/work/evaluate.py","mission/work/heartbeat.py","mission/work/train.py"]
+2026-12-19T14:04:09.229Z  contract_tests       stage=trainer passed=false pass=1
+2026-12-19T14:04:09.279Z  tirion.started       task=trainer label=03-trainer model=google/gemini-3.5-flash-lite
+2026-12-19T14:09:07.765Z  tirion.finished      task=trainer sessionId=sess_18df39d3c2d0680c model=gemini-3.5-flash-lite exitCode=0 outcome=completed timedOut=false durationSec=298 toolCalls=41 costUsd=0.0785 changedFiles=["mission/work/evaluate.py","mission/work/train.py"]
+2026-12-19T14:09:07.944Z  contract_tests       stage=trainer passed=true pass=2
+2026-12-19T14:09:08.570Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-19T14:09:50.030Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-19T14:09:54.392Z  training.launched    attempt=1 purpose=initial run with the handed-over config resumeFrom=none outputDir=/content/run/out-1 launched=true pid=2268 log=/content/run/train-1.log
+2026-12-19T14:13:10.115Z  watch.crashed        eventId=ev-1 attempt=1 step=0 signature=code_error
+2026-12-19T14:13:16.563Z  incident             id=inc-4 kind=crash:code_error step=0 detail= report_to=[] | ) | TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'warmup_ratio'
+2026-12-19T14:13:16.569Z  tirion.started       task=repair label=04-repair model=google/gemini-3.5-flash-lite
+2026-12-19T14:15:08.886Z  tirion.finished      task=repair sessionId=sess_b52dcf8083138537 model=gemini-3.5-flash-lite exitCode=0 outcome=completed timedOut=false durationSec=112 toolCalls=27 costUsd=0.041 changedFiles=["mission/work/test_regression.py","mission/work/train.py"]
+2026-12-19T14:15:09.071Z  repair.accepted      sessionId=sess_b52dcf8083138537 changedFiles=["mission/work/test_regression.py","mission/work/train.py"]
+2026-12-19T14:15:27.504Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=104.8
+2026-12-19T14:15:31.392Z  training.launched    attempt=2 purpose=relaunch after Tirion repair of crash:code_error resumeFrom=none outputDir=/content/run/out-1 launched=true pid=3698 log=/content/run/train-2.log
+2026-12-19T14:15:31.392Z  recovery.applied     eventId=ev-1 action=tirion_repair agentAccepted=true done=false
+2026-12-19T14:16:38.006Z  watch.crashed        eventId=ev-2 attempt=2 step=0 signature=code_error
+2026-12-19T14:16:51.428Z  incident             id=inc-5 kind=crash:code_error step=0 detail= report_to=[] | ) | TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'evaluation_strategy'
+2026-12-19T14:16:51.435Z  tirion.started       task=repair label=05-repair model=google/gemini-3.5-flash-lite
+2026-12-19T14:17:13.485Z  tirion.finished      task=repair sessionId=sess_3c99d4d8bf598186 model=gemini-3.5-flash-lite exitCode=0 outcome=completed timedOut=false durationSec=22 toolCalls=13 costUsd=0.0183 changedFiles=["mission/work/train.py"]
+2026-12-19T14:17:13.665Z  repair.accepted      sessionId=sess_3c99d4d8bf598186 changedFiles=["mission/work/train.py"]
+2026-12-19T14:17:30.046Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=104.8
+2026-12-19T14:17:32.732Z  training.launched    attempt=3 purpose=relaunch after Tirion repair of crash:code_error resumeFrom=none outputDir=/content/run/out-1 launched=true pid=4217 log=/content/run/train-3.log
+2026-12-19T14:17:32.732Z  recovery.applied     eventId=ev-2 action=tirion_repair agentAccepted=true done=false
+2026-12-19T14:18:41.779Z  watch.crashed        eventId=ev-3 attempt=3 step=0 signature=oom
+2026-12-19T14:18:56.177Z  incident             id=inc-6 kind=crash:oom step=0 detail=torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.81 GiB. GPU 0 has a total capacity of 14.56 GiB of which 767.81 MiB is free. Including non-PyTorch memory, this process has 13.81 GiB memory in use. Of the allocated memory 11…
+2026-12-19T14:18:59.834Z  training.launched    attempt=4 purpose=relaunch after crash:oom resumeFrom=none outputDir=/content/run/out-4 launched=true pid=4592 log=/content/run/train-4.log
+2026-12-19T14:18:59.835Z  recovery.applied     eventId=ev-3 action=relaunch agentAccepted=true done=false
+2026-12-19T14:21:16.660Z  watch.crashed        eventId=ev-4 attempt=4 step=0 signature=oom
+2026-12-19T14:21:40.949Z  incident             id=inc-7 kind=crash:oom step=0 detail=torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 26.23 GiB. GPU 0 has a total capacity of 14.56 GiB of which 3.67 GiB is free. Including non-PyTorch memory, this process has 10.89 GiB memory in use. Of the allocated memory 9.4…
+2026-12-19T14:21:43.801Z  training.launched    attempt=5 purpose=relaunch after crash:oom resumeFrom=none outputDir=/content/run/out-5 launched=true pid=5280 log=/content/run/train-5.log
+2026-12-19T14:21:43.801Z  recovery.applied     eventId=ev-4 action=relaunch agentAccepted=true done=false
+2026-12-19T15:44:06.076Z  night.reopened       budgetHours=6.5 deadlineAt=2026-12-19T20:07:37.509Z rawRows=3011
+2026-12-19T16:28:35.996Z  plan.recorded        chars=2579
+2026-12-19T16:28:36.330Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-19T16:28:37.529Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-19T16:29:17.692Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-19T16:29:22.626Z  training.launched    attempt=5 purpose=relaunch after crash:oom resumeFrom=none outputDir=/content/run/out-5 launched=true pid=589 log=/content/run/train-5.log
+2026-12-19T16:29:28.100Z  watch.stalled        eventId=ev-5 attempt=5 step=0 signature=no_heartbeat
+2026-12-19T16:29:50.571Z  incident             id=inc-8 kind=stalled step=0
+2026-12-19T16:29:59.683Z  training.launched    attempt=6 purpose=relaunch after stalled resumeFrom=none outputDir=/content/run/out-6 launched=true pid=790 log=/content/run/train-6.log
+2026-12-19T16:29:59.683Z  recovery.applied     eventId=ev-5 action=relaunch agentAccepted=true done=false
+2026-12-19T17:25:03.661Z  night.reopened       budgetHours=6.5 deadlineAt=2026-12-19T20:07:37.509Z rawRows=3011
+2026-12-19T17:27:11.614Z  plan.recorded        chars=2797
+2026-12-19T17:27:11.881Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-19T17:27:12.804Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-19T17:27:52.973Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-19T17:27:56.922Z  training.launched    attempt=6 purpose=relaunch after stalled resumeFrom=none outputDir=/content/run/out-6 launched=true pid=1706 log=/content/run/train-6.log
+2026-12-20T04:09:20.962Z  night.reopened       budgetHours=6.5 deadlineAt=2026-12-19T20:07:37.509Z rawRows=3011
+2026-12-20T04:10:26.893Z  plan.recorded        chars=3377
+2026-12-20T04:10:27.258Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-20T04:10:28.674Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-20T04:11:13.406Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-20T04:11:15.485Z  training.launched    attempt=6 purpose=relaunch after stalled resumeFrom=none outputDir=/content/run/out-6 launched=true pid=1187 log=/content/run/train-6.log
+2026-12-20T04:11:15.517Z  watch.budget_exhausted eventId=ev-6 attempt=6 step=0 signature=deadline
+2026-12-20T04:11:27.026Z  incident             id=inc-9 kind=budget_exhausted step=0
+2026-12-20T04:11:27.027Z  recovery.applied     eventId=ev-6 action=finish agentAccepted=true done=true
+2026-12-20T04:13:18.300Z  report.published     path=runs/night-2/morning-report.md
+2026-12-20T06:37:07.203Z  night.reopened       budgetHours=6.5 deadlineAt=2026-12-19T20:07:37.509Z rawRows=3011
+2026-12-20T06:38:15.600Z  plan.recorded        chars=2215
+2026-12-20T06:38:15.828Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-20T06:38:16.607Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-20T06:38:55.693Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-20T06:38:58.177Z  training.launched    attempt=6 purpose=relaunch after stalled resumeFrom=none outputDir=/content/run/out-6 launched=true pid=955 log=/content/run/train-6.log
+2026-12-20T06:38:58.200Z  watch.budget_exhausted eventId=ev-7 attempt=6 step=0 signature=deadline
+2026-12-20T06:39:01.123Z  incident             id=inc-10 kind=budget_exhausted step=0
+2026-12-20T06:39:01.123Z  recovery.applied     eventId=ev-7 action=finish agentAccepted=true done=true
+2026-12-20T06:40:53.130Z  report.published     path=runs/night-2/morning-report.md
+2026-12-20T06:56:51.271Z  night.reopened       budgetHours=6.5 deadlineAt=2026-12-19T20:07:37.509Z rawRows=3011
+2026-12-20T06:57:39.462Z  plan.recorded        chars=2652
+2026-12-20T06:57:39.669Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-20T06:57:40.226Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-20T06:58:19.119Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-20T06:58:21.638Z  training.launched    attempt=6 purpose=relaunch after stalled resumeFrom=none outputDir=/content/run/out-6 launched=true pid=1118 log=/content/run/train-6.log
+2026-12-20T06:58:21.659Z  watch.budget_exhausted eventId=ev-8 attempt=6 step=0 signature=deadline
+2026-12-20T06:58:24.795Z  incident             id=inc-11 kind=budget_exhausted step=0
+2026-12-20T06:58:24.796Z  recovery.applied     eventId=ev-8 action=finish agentAccepted=true done=true
+2026-12-20T06:59:34.786Z  report.published     path=runs/night-2/morning-report.md
+2026-12-20T07:27:18.425Z  night.reopened       budgetHours=6.5 deadlineAt=2026-12-19T20:07:37.509Z rawRows=3011
+2026-12-20T07:28:20.762Z  plan.recorded        chars=3346
+2026-12-20T07:28:20.935Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-20T07:28:22.525Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-20T07:29:13.841Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-20T07:29:15.327Z  training.launched    attempt=6 purpose=relaunch after stalled resumeFrom=none outputDir=/content/run/out-6 launched=true pid=662 log=/content/run/train-6.log
+2026-12-20T07:29:15.343Z  watch.budget_exhausted eventId=ev-9 attempt=6 step=0 signature=deadline
+2026-12-20T07:29:17.561Z  incident             id=inc-12 kind=budget_exhausted step=0
+2026-12-20T07:29:17.561Z  recovery.applied     eventId=ev-9 action=finish agentAccepted=true done=true
+2026-12-20T07:31:02.787Z  report.published     path=runs/night-2/morning-report.md

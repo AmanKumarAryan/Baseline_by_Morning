@@ -1,0 +1,12 @@
+{"id":"inc-1","at":"2026-12-19T13:51:59.046Z","kind":"data_malformed_rows","detail":"57 rows","action":"removed from training set","outcome":"handled before training"}
+{"id":"inc-2","at":"2026-12-19T13:51:59.046Z","kind":"data_schema_drift","detail":"82 rows","action":"normalized","outcome":"handled before training"}
+{"id":"inc-3","at":"2026-12-19T13:51:59.046Z","kind":"data_eval_leakage","detail":"14 rows","action":"removed from training set","outcome":"handled before training"}
+{"id":"inc-4","at":"2026-12-19T14:13:16.562Z","kind":"crash:code_error","step":0,"detail":"        report_to=[] |     ) | TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'warmup_ratio'","action":"tirion_repair"}
+{"id":"inc-5","at":"2026-12-19T14:16:51.428Z","kind":"crash:code_error","step":0,"detail":"        report_to=[] |     ) | TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'evaluation_strategy'","action":"tirion_repair"}
+{"id":"inc-6","at":"2026-12-19T14:18:56.177Z","kind":"crash:oom","step":0,"detail":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.81 GiB. GPU 0 has a total capacity of 14.56 GiB of which 767.81 MiB is free. Including non-PyTorch memory, this process has 13.81 GiB memory in use. Of the allocated memory 11.80 GiB is allocated by PyTorch, and 1.89 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_","action":"relaunch"}
+{"id":"inc-7","at":"2026-12-19T14:21:40.949Z","kind":"crash:oom","step":0,"detail":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 26.23 GiB. GPU 0 has a total capacity of 14.56 GiB of which 3.67 GiB is free. Including non-PyTorch memory, this process has 10.89 GiB memory in use. Of the allocated memory 9.49 GiB is allocated by PyTorch, and 1.27 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CO","action":"relaunch"}
+{"id":"inc-8","at":"2026-12-19T16:29:50.570Z","kind":"stalled","step":0,"detail":"","action":"relaunch"}
+{"id":"inc-9","at":"2026-12-20T04:11:27.026Z","kind":"budget_exhausted","step":0,"detail":"","action":"finish"}
+{"id":"inc-10","at":"2026-12-20T06:39:01.123Z","kind":"budget_exhausted","step":0,"detail":"","action":"finish"}
+{"id":"inc-11","at":"2026-12-20T06:58:24.795Z","kind":"budget_exhausted","step":0,"detail":"","action":"finish"}
+{"id":"inc-12","at":"2026-12-20T07:29:17.561Z","kind":"budget_exhausted","step":0,"detail":"","action":"finish"}

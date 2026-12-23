@@ -1,0 +1,18 @@
+2026-12-22T08:36:35.656Z  night.started        budgetHours=8 deadlineAt=2026-12-22T16:36:35.652Z rawRows=3011
+2026-12-22T08:37:24.453Z  plan.recorded        chars=3084
+2026-12-22T08:37:24.764Z  build.already_green  stage=data_gate
+2026-12-22T08:37:27.030Z  incident             id=inc-1 kind=data_malformed_rows detail=57 rows
+2026-12-22T08:37:27.030Z  incident             id=inc-2 kind=data_schema_drift detail=82 rows
+2026-12-22T08:37:27.031Z  incident             id=inc-3 kind=data_eval_leakage detail=14 rows
+2026-12-22T08:37:27.031Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-22T08:37:29.500Z  build.already_green  stage=trainer
+2026-12-22T08:37:32.377Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T08:38:52.071Z  incident             id=inc-4 kind=gpu_unavailable detail=[colab] Creating session 'nightwatch'... [colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of…
+2026-12-22T08:38:52.659Z  training.launch_failed error=colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.
+2026-12-22T08:38:55.686Z  watch.session_lost   eventId=ev-1 attempt=1 step=0 signature=session_lost
+2026-12-22T08:39:12.421Z  incident             id=inc-4 kind=session_lost step=0 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.
+2026-12-22T08:39:12.987Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T08:40:31.844Z  crew.cooldown_started kind=gpu_unavailable minutes=10 until=2026-12-22T08:50:31.844Z reason=[colab] Creating session 'nightwatch'... [colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of…
+2026-12-22T08:40:31.845Z  recovery.applied     eventId=ev-1 action=cooldown agentAccepted=true done=false
+2026-12-22T08:40:31.864Z  crew.cooldown        until=2026-12-22T08:50:31.844Z waitMin=10
+2026-12-22T08:50:32.849Z  watch.session_lost   eventId=ev-2 attempt=1 step=0 signature=session_lost

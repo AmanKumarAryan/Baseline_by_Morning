@@ -1,0 +1,501 @@
+{
+  "runId": "submission-night-2",
+  "startedAt": "2026-12-20T09:24:18.507Z",
+  "deadlineAt": "2026-12-20T15:54:18.507Z",
+  "build": {
+    "data_gate": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    },
+    "trainer": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    }
+  },
+  "tirionCalls": 0,
+  "config": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_seq_len": 512,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "num_train_epochs": 2,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "bf16": false,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "logging_steps": 1,
+    "eval_steps": 25,
+    "save_steps": 5,
+    "save_total_limit": 2,
+    "seed": 42
+  },
+  "configHistory": [
+    {
+      "at": "2026-12-20T11:20:37.933Z",
+      "changes": {
+        "learning_rate": 0.0001
+      },
+      "reason": "use the rest of the night for a lower learning-rate comparison run"
+    }
+  ],
+  "attempts": [
+    {
+      "n": 1,
+      "startedAt": "2026-12-20T09:25:45.550Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 512,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": false,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "logging_steps": 1,
+        "eval_steps": 25,
+        "save_steps": 5,
+        "save_total_limit": 2,
+        "seed": 42
+      },
+      "purpose": "initial run with the handed-over config",
+      "endedAt": "2026-12-20T11:20:37.933Z",
+      "outcome": "finished"
+    },
+    {
+      "n": 2,
+      "startedAt": "2026-12-20T11:20:37.936Z",
+      "outputDir": "/content/run/out-2",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 512,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0001,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": false,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "logging_steps": 1,
+        "eval_steps": 25,
+        "save_steps": 5,
+        "save_total_limit": 2,
+        "seed": 42
+      },
+      "purpose": "comparison run with half the learning rate",
+      "endedAt": "2026-12-20T11:50:19.125Z",
+      "outcome": "stop"
+    }
+  ],
+  "maxStepSeen": 740,
+  "synced": [
+    {
+      "attempt": 1,
+      "name": "checkpoint-45",
+      "step": 45,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-45.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-195",
+      "step": 195,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-195.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-220",
+      "step": 220,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-220.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-250",
+      "step": 250,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-250.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-285",
+      "step": 285,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-285.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-320",
+      "step": 320,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-320.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-345",
+      "step": 345,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-345.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-370",
+      "step": 370,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-370.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-400",
+      "step": 400,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-400.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-440",
+      "step": 440,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-440.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-470",
+      "step": 470,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-470.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-495",
+      "step": 495,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-495.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-520",
+      "step": 520,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-520.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-545",
+      "step": 545,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-545.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-570",
+      "step": 570,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-570.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-600",
+      "step": 600,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-600.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-640",
+      "step": 640,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-640.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-665",
+      "step": 665,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-665.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-690",
+      "step": 690,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-690.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-720",
+      "step": 720,
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-720.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-10",
+      "step": 10,
+      "localPath": "runs/submission-night-2/checkpoints/a2-checkpoint-10.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-35",
+      "step": 35,
+      "localPath": "runs/submission-night-2/checkpoints/a2-checkpoint-35.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-70",
+      "step": 70,
+      "localPath": "runs/submission-night-2/checkpoints/a2-checkpoint-70.tar"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-1",
+      "at": "2026-12-20T09:24:57.701Z",
+      "kind": "data_malformed_rows",
+      "detail": "57 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-2",
+      "at": "2026-12-20T09:24:57.701Z",
+      "kind": "data_schema_drift",
+      "detail": "82 rows",
+      "action": "normalized",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-3",
+      "at": "2026-12-20T09:24:57.701Z",
+      "kind": "data_eval_leakage",
+      "detail": "14 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-4",
+      "at": "2026-12-20T11:20:37.930Z",
+      "kind": "finished",
+      "step": 740,
+      "detail": "{'eval_loss': '0.5709', 'eval_runtime': '64.96', 'eval_samples_per_second': '4.572', 'eval_steps_per_second': '0.585', 'epoch': '2'} | {'train_runtime': '6555', 'train_samples_per_second': '0.901', 'train_steps_per_second': '0.113', 'train_loss': '0.6189', 'epoch': '2'} | Training complete. Model saved to /content/run/out-1",
+      "action": "finish",
+      "outcome": "attempt 2 started"
+    },
+    {
+      "id": "inc-5",
+      "at": "2026-12-20T11:45:44.647Z",
+      "kind": "session_lost",
+      "step": 740,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.\n\n",
+      "action": "new_session",
+      "outcome": "new_session"
+    },
+    {
+      "id": "inc-6",
+      "at": "2026-12-20T11:47:17.168Z",
+      "kind": "session_lost",
+      "step": 740,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "new_session"
+    },
+    {
+      "id": "inc-7",
+      "at": "2026-12-20T11:48:50.624Z",
+      "kind": "session_lost",
+      "step": 740,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "new_session"
+    },
+    {
+      "id": "inc-8",
+      "at": "2026-12-20T11:50:19.125Z",
+      "kind": "session_lost",
+      "step": 740,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "stop",
+      "outcome": "stop"
+    }
+  ],
+  "relaunchCounts": {
+    "session_lost": 3
+  },
+  "eventSeq": 10,
+  "applied": {
+    "ev-1": {
+      "eventId": "ev-1",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is running with a healthy signature: heartbeat is 3s old, step 78 is advancing past the max seen (78), loss is down to 0.797, and eval loss is steadily improving (1.044 -> 0.831 -> 0.753). GPU memory (11.3/15.4 GB) and utilization are within safe bounds, checkpoints are being saved (70, 75), and no relaunches have been used. Nothing needs to change; keep monitoring.",
+      "changes": {},
+      "done": false
+    },
+    "ev-2": {
+      "eventId": "ev-2",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Run is healthy: status running with signature 'healthy', heartbeat 1s old, GPU at 100% util and 11.3/15.4 GB used, step 349/740 progressing at ~6.3s/it, train loss 0.690, and eval loss steadily improving (0.6455 at step 200 down to 0.6102 at step 325). Checkpoints through checkpoint-345 are saved and synced, and 5.57h budget remains for the ~42min ETA. No intervention needed.",
+      "changes": {},
+      "done": false
+    },
+    "ev-3": {
+      "eventId": "ev-3",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is running with a healthy signature: heartbeat is fresh (19s), GPU is at 100% utilization with 11.3/15.4 GB used, step 500 with loss ~0.50, and eval loss has improved steadily from 0.6017 at step 350 to 0.5840 at step 475. Training is progressing normally through epoch ~1.35 with no anomalies, so no intervention is needed.",
+      "changes": {},
+      "done": false
+    },
+    "ev-4": {
+      "eventId": "ev-4",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is running with a healthy signature: step 642/740 with fresh heartbeat (0s), loss 0.520, eval loss steadily improving (0.5819 -> 0.5726 over steps 500-625), GPU memory at 11.3/15.4 GB and utilization 61%, checkpoints saving normally (checkpoint-640 synced). No intervention needed; ~30 minutes remain and 4.84h budget is ample.",
+      "changes": {},
+      "done": false
+    },
+    "ev-5": {
+      "eventId": "ev-5",
+      "status": "finished",
+      "signature": "exit_0",
+      "action": "relaunch",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is finished with exit code 0: training completed all 740 steps (2 epochs) in 1:49:14, the final eval loss (0.5709) is the lowest and still improving monotonically across evals (0.5726 -> 0.5709), train_loss is 0.6189, and the model was saved to /content/run/out-1 with checkpoint-740 on disk. No failure signature, no regression, no config change needed.",
+      "changes": {
+        "learning_rate": 0.0001
+      },
+      "done": false,
+      "comparison": true,
+      "attempt": 2
+    },
+    "ev-6": {
+      "eventId": "ev-6",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is running with a healthy signature: heartbeat is 3s old, GPU util is 100% with 11.3/15.4 GB used, step 111/740 is advancing (~7s/it), train loss is 0.777, and eval loss is monotonically improving (1.306 -> 0.914 -> 0.826 -> 0.773). Checkpoints through 110 are on disk and synced. No intervention needed; keep monitoring.",
+      "changes": {},
+      "done": false
+    },
+    "ev-7": {
+      "eventId": "ev-7",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is session_lost: the Colab session 'nightwatch' returned 404/401, which is an infrastructure/session expiry, not a training or config failure. The run itself was healthy (step 740, no error signature, no relaunches needed for this incident kind, relaunchCounts empty). Synced checkpoints exist through checkpoint-70, so a fresh session can resume from the newest synced checkpoint. 4.15 hours remain, enough to restart; no config change is warranted since nothing in the config caused the loss.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "note": "no GPU yet; the next watch will report and we try again"
+    },
+    "ev-8": {
+      "eventId": "ev-8",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The Colab session 'nightwatch' disappeared (exit 1, session not found) at step 740 of attempt 2; this is an infrastructure loss, not a config or code failure. session_lost has only had 1 relaunch (limit 3), the prior session_lost was already resolved with a new session, checkpoints through checkpoint-70 are synced, and 4.12 hours remain, so restarting in a fresh session is the smallest fix. No config changes are warranted since the run was healthy before the session dropped.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "note": "no GPU yet; the next watch will report and we try again"
+    },
+    "ev-9": {
+      "eventId": "ev-9",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The Colab session 'nightwatch' disappeared (exit 1, session not found) while training was healthy at step 740 with no failure signature in the run itself. session_lost has only 2 relaunches so far, below the stop threshold of 3, and 4.09h of budget remains, so a fresh session is the smallest fix. No config change is warranted since the loss was environmental, not training-related; resume from the newest synced checkpoint (checkpoint-70) in the new session.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "note": "no GPU yet; the next watch will report and we try again"
+    },
+    "ev-10": {
+      "eventId": "ev-10",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "stop",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is session_lost (Colab session 'nightwatch' not found, exit 1), but the session_lost incident kind has already been handled 3 times with 'new_session' and each time the session was lost again. Per policy, after 3 relaunches of the same incident kind we stop rather than open a fourth session. The run itself was healthy (step 740, checkpoints synced through checkpoint-70), so this is an environment/session problem, not a config problem; no config changes are warranted.",
+      "changes": {},
+      "done": true
+    }
+  },
+  "comparisonLaunched": true,
+  "finished": true,
+  "plan": "**Overnight plan — QLoRA fine-tune on T4, 6.5 h left, fresh start (resumed=false)**\n\n1. **Order of work:** (a) data sanity checks, (b) short smoke run to measure throughput and peak VRAM, (c) full 2-epoch run, (d) final eval + adapter save. With no checkpoint to resume from, the first saved checkpoint is the only safety net — make sure it lands early in the night.\n2. **Data — lengths:** compare the token-length distribution against max_seq_len 512. If most rows are far shorter, padding is wasting compute; if some are longer, they get silently truncated. Decide before the run, not after.\n3. **Data — balance:** 3011 rows across 27 intents is thin (~110 rows/intent on average, likely uneven). Check the per-category and per-intent counts; flag any intent with very few examples so the Builder can decide on weighting or dropping.\n4. **Data — hygiene:** dedup / near-dup check, empty or malformed rows, and consistent instruction/response formatting. Also confirm a held-out eval split exists — the facts don't mention one, and eval_steps implies one is expected.\n5. **Risky — save_steps 5:** checkpointing every 5 steps on Colab disk is I/O-heavy and will eat the night's budget. save_total_limit 2 bounds disk, not time. I'd watch wall-clock per save and raise the interval if it's material.\n6. **Risky — eval_steps 25:** with roughly 750 total optimizer steps (3011 rows × 2 epochs at effective batch 8), that's ~30 eval passes. Eval overhead may dominate training time; watch the first epoch's timing.\n7. **Risky — logging_steps 1:** minor per-step overhead, but it adds up over ~750 steps. Not a blocker, just noise.\n8. **Risky — fp16 true / bf16 false:** correct for T4 (Turing has no bf16), but fp16 QLoRA is overflow-prone. Watch the loss curve in the first ~50 steps for NaN or spikes; if it's unstable, that's the first lever.\n9. **Risky — learning_rate 2e-4:** reasonable for r=16 QLoRA but at the upper end. Combined with fp16, it raises the chance of early instability — same watch point as above.\n10. **Risky — max_seq_len 512 + T4 16 GB:** with gradient_checkpointing on and batch 1, this should fit, but T4 memory is the binding constraint. The smoke run must confirm peak VRAM before committing to the full run.\n11. **Builder notes:** keep gradient_checkpointing on; effective batch is 8 (1 × 8 accum); save adapters only, not the full model; seed 42 is set — keep it for reproducibility; make the run checkpoint-resumable from the start since resumed=false means a Colab disconnect currently means starting over.\n12. **Builder notes:** don't let eval/save cadence dominate wall clock — if the smoke run shows overhead is material, flag it rather than silently absorbing it. I can't change the config myself; these are the watch points for the handover.",
+  "dataReport": {
+    "total": 3011,
+    "kept": 2954,
+    "quarantined": 57,
+    "normalized": 82,
+    "duplicates": 0,
+    "leaked": 14,
+    "longest_kept_chars": 119946
+  },
+  "session": {
+    "name": "nightwatch",
+    "gpu": "Tesla T4",
+    "vramGb": 14.6,
+    "bf16": true,
+    "readyAt": "2026-12-20T09:25:45.503Z"
+  },
+  "lastHeartbeat": {
+    "ts": 1797766651.764194,
+    "step": 111,
+    "loss": 0.7768527865409851,
+    "learning_rate": 0.0000964109908382119,
+    "epoch": 0.3006093432633717,
+    "gpu_mem_gb": 3.37
+  },
+  "evaluation": {
+    "evaluated": false,
+    "reason": "no finished attempt with checkpoints on a live GPU session"
+  },
+  "reportPath": "runs/submission-night-2/morning-report.md"
+}

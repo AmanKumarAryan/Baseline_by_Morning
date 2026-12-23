@@ -1,0 +1,20 @@
+{
+  "name": "FineTune NightWatch",
+  "entries": [
+    {
+      "id": "nightwatch",
+      "kind": "workflow",
+      "module": "src/nightwatch/workflow.ts",
+      "export": "nightwatch",
+      "label": "FineTune NightWatch: overnight fine-tune crew",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$", "description": "Name for tonight's run; reuse it to continue a run." }
+        },
+        "required": ["runId"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

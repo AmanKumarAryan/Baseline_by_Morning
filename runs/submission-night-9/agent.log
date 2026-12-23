@@ -1,0 +1,140 @@
+2026-12-22T14:08:44.618Z  night.started        budgetHours=7 deadlineAt=2026-12-22T21:08:44.607Z rawRows=3011
+2026-12-22T14:09:11.771Z  agent.model_failed   agent=night-lead attempt=1 error=model returned an empty answer
+2026-12-22T14:09:51.566Z  agent.model_failed   agent=night-lead attempt=2 error=model returned an empty answer
+2026-12-22T14:11:23.839Z  agent.model_failed   agent=night-lead attempt=3 error=model returned an empty answer
+2026-12-22T14:11:23.839Z  agent.fallback       agent=night-lead reason=model returned an empty answer
+2026-12-22T14:11:23.868Z  plan.recorded        chars=17
+2026-12-22T14:11:24.202Z  build.already_green  stage=data_gate
+2026-12-22T14:11:26.632Z  incident             id=inc-1 kind=data_malformed_rows detail=57 rows
+2026-12-22T14:11:26.632Z  incident             id=inc-2 kind=data_schema_drift detail=82 rows
+2026-12-22T14:11:26.632Z  incident             id=inc-3 kind=data_eval_leakage detail=14 rows
+2026-12-22T14:11:26.632Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-22T14:11:29.287Z  build.already_green  stage=trainer
+2026-12-22T14:11:32.479Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T14:12:34.048Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-22T14:12:36.468Z  training.launched    attempt=1 purpose=initial run with the handed-over config resumeFrom=none outputDir=/content/run/out-1 launched=true pid=1122 log=/content/run/train-1.log
+2026-12-22T14:22:40.655Z  watch.session_lost   eventId=ev-1 attempt=1 step=0 signature=session_lost
+2026-12-22T14:23:07.042Z  incident             id=inc-4 kind=session_lost step=0 detail=colab exec gave no result (exit 1, timed out): … │ │ 328 │ │ while True: │ │ ❱ 329 │ │ │ msg = next_message(client.get_iopub_msg, "output") │ │ 330 │ │ │ output_hook(msg) │ │ 331 │ │ │ if ( │ │ 332 │ │ │ │ msg["header"]["msg_type"] == "sta…
+2026-12-22T14:23:54.439Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=104.5
+2026-12-22T14:24:04.101Z  training.launched    attempt=2 purpose=resume on a new GPU session after session_lost resumeFrom=none outputDir=/content/run/out-1 launched=true pid=3959 log=/content/run/train-2.log
+2026-12-22T14:24:04.102Z  recovery.applied     eventId=ev-1 action=new_session agentAccepted=true done=false
+2026-12-22T14:32:04.442Z  watch.session_lost   eventId=ev-2 attempt=2 step=0 signature=session_lost
+2026-12-22T14:32:19.959Z  incident             id=inc-5 kind=session_lost step=0 detail=colab exec gave no result (exit 1, timed out): … │ │ 328 │ │ while True: │ │ ❱ 329 │ │ │ msg = next_message(client.get_iopub_msg, "output") │ │ 330 │ │ │ output_hook(msg) │ │ 331 │ │ │ if ( │ │ 332 │ │ │ │ msg["header"]["msg_type"] == "sta…
+2026-12-22T14:53:11.655Z  incident             id=inc-5 kind=session_lost step=0 detail=colab exec gave no result (exit 1, timed out): … │ │ 328 │ │ while True: │ │ ❱ 329 │ │ │ msg = next_message(client.get_iopub_msg, "output") │ │ 330 │ │ │ output_hook(msg) │ │ 331 │ │ │ if ( │ │ 332 │ │ │ │ msg["header"]["msg_type"] == "sta…
+2026-12-22T14:53:59.841Z  recovery.false_session_lost eventId=ev-2 attempt=2 step=177 heartbeatAgeSec=2
+2026-12-22T14:53:59.841Z  recovery.applied     eventId=ev-2 action=continue agentAccepted=true done=false
+2026-12-22T15:11:02.770Z  checkpoint.sync_failed attempt=2 checkpoint=checkpoint-175 error=colab exec gave no result (exit 1, timed out): … │ │ 328 │ │ while True: │ │ ❱ 329 │ │ │ msg = next_message(client.get_iopub_msg, "output") │ │ 330 │ │ │ output_hook(msg) │ │
+2026-12-22T15:18:39.654Z  watch.probe_via_files error=colab exec gave no result (exit 1, timed out): … │ │ 328 │ │ while True: │ │ ❱ 329 │ │ │ msg = next_message(client.get_iopub_msg, "out step=325 heartbeatAgeSec=64
+2026-12-22T15:18:39.655Z  watch.running        eventId=ev-3 attempt=2 step=325 loss=0.5089757442474365 signature=healthy
+2026-12-22T15:18:46.080Z  recovery.applied     eventId=ev-3 action=continue agentAccepted=true done=false
+2026-12-22T15:21:40.853Z  checkpoint.synced    attempt=2 checkpoint=checkpoint-330 sizeMb=153
+2026-12-22T15:26:30.839Z  checkpoint.synced    attempt=2 checkpoint=checkpoint-360 sizeMb=153
+2026-12-22T15:29:44.122Z  watch.session_lost   eventId=ev-4 attempt=2 step=361 signature=session_lost
+2026-12-22T15:30:36.099Z  incident             id=inc-6 kind=session_lost step=361 detail=colab exec gave no result (exit 1): …hile data: │ │ ❱ 378 │ │ │ │ bytes_sent = self._send(data) │ │ 379 │ │ │ │ data = data[bytes_sent:] │ │ 380 │ │ │ │ 381 │ │ return length │ │ │ │ /home/spidysenpai/.local/share/uv/tools/google-colab-cli…
+2026-12-22T15:31:40.963Z  recovery.applied     eventId=ev-4 action=new_session agentAccepted=true done=false
+2026-12-22T15:38:59.607Z  checkpoint.sync_failed attempt=2 checkpoint=checkpoint-410 error=download of /content/sync/a2-checkpoint-410.tar failed: [colab] Download failed: HTTPSConnectionPool(host='8080-gpu-t4-s-ft-ass1c2-1yw3z8gyoyjry-c.asia-southeast1.prod.r.colab.dev', port=443): Read timed out.
+2026-12-22T15:44:55.635Z  watch.session_lost   eventId=ev-5 attempt=2 step=410 signature=session_lost
+2026-12-22T15:45:08.856Z  incident             id=inc-7 kind=session_lost step=410 detail=colab exec gave no result (exit 1): …hile data: │ │ ❱ 378 │ │ │ │ bytes_sent = self._send(data) │ │ 379 │ │ │ │ data = data[bytes_sent:] │ │ 380 │ │ │ │ 381 │ │ return length │ │ │ │ /home/spidysenpai/.local/share/uv/tools/google-colab-cli…
+2026-12-22T15:48:08.997Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T15:55:18.248Z  recovery.applied     eventId=ev-5 action=new_session agentAccepted=true done=false
+2026-12-22T15:59:19.878Z  watch.session_lost   eventId=ev-6 attempt=2 step=410 signature=session_lost
+2026-12-22T15:59:28.835Z  crew.cooldown_started kind=session_lost minutes=10 until=2026-12-22T16:09:28.835Z reason=Session lost incident has already been relaunched 3 times; pausing before retry to avoid repeated failures.
+2026-12-22T15:59:28.835Z  incident             id=inc-8 kind=session_lost step=410 detail=colab exec gave no result (exit 1): …hile data: │ │ ❱ 378 │ │ │ │ bytes_sent = self._send(data) │ │ 379 │ │ │ │ data = data[bytes_sent:] │ │ 380 │ │ │ │ 381 │ │ return length │ │ │ │ /home/spidysenpai/.local/share/uv/tools/google-colab-cli…
+2026-12-22T15:59:28.836Z  recovery.applied     eventId=ev-6 action=cooldown agentAccepted=true done=false
+2026-12-22T15:59:28.893Z  crew.cooldown        until=2026-12-22T16:09:28.835Z waitMin=10
+2026-12-22T16:09:57.220Z  watch.session_lost   eventId=ev-7 attempt=2 step=410 signature=session_lost
+2026-12-22T16:10:30.667Z  agent.model_failed   agent=night-sre attempt=1 error=model returned an empty answer
+2026-12-22T16:10:57.728Z  incident             id=inc-9 kind=session_lost step=410 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.
+2026-12-22T16:13:57.856Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T16:19:03.650Z  recovery.applied     eventId=ev-7 action=new_session agentAccepted=true done=false
+2026-12-22T16:23:01.202Z  watch.session_lost   eventId=ev-8 attempt=2 step=410 signature=session_lost
+2026-12-22T16:23:31.994Z  agent.model_failed   agent=night-sre attempt=1 error=model returned an empty answer
+2026-12-22T16:24:12.526Z  agent.model_failed   agent=night-sre attempt=2 error=model returned an empty answer
+2026-12-22T16:25:30.699Z  incident             id=inc-10 kind=session_lost step=410 detail=colab exec gave no result (exit 1): …hile data: │ │ ❱ 378 │ │ │ │ bytes_sent = self._send(data) │ │ 379 │ │ │ │ data = data[bytes_sent:] │ │ 380 │ │ │ │ 381 │ │ return length │ │ │ │ /home/spidysenpai/.local/share/uv/tools/google-colab-cli…
+2026-12-22T16:28:30.813Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T16:33:36.097Z  recovery.applied     eventId=ev-8 action=new_session agentAccepted=true done=false
+2026-12-22T16:37:33.661Z  watch.session_lost   eventId=ev-9 attempt=2 step=410 signature=session_lost
+2026-12-22T16:38:13.867Z  incident             id=inc-11 kind=session_lost step=410 detail=colab exec gave no result (exit 1): …hile data: │ │ ❱ 378 │ │ │ │ bytes_sent = self._send(data) │ │ 379 │ │ │ │ data = data[bytes_sent:] │ │ 380 │ │ │ │ 381 │ │ return length │ │ │ │ /home/spidysenpai/.local/share/uv/tools/google-colab-cli…
+2026-12-22T16:41:13.916Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T16:46:17.945Z  recovery.applied     eventId=ev-9 action=new_session agentAccepted=true done=false
+2026-12-22T16:50:15.427Z  watch.session_lost   eventId=ev-10 attempt=2 step=410 signature=session_lost
+2026-12-22T16:50:34.684Z  crew.cooldown_started kind=session_lost minutes=20 until=2026-12-22T17:10:34.684Z reason=session_lost incident kind has already had 3 relaunches; stopping to allow the crew to pause before retrying
+2026-12-22T16:50:34.684Z  incident             id=inc-12 kind=session_lost step=410 detail=colab exec gave no result (exit 1): …hile data: │ │ ❱ 378 │ │ │ │ bytes_sent = self._send(data) │ │ 379 │ │ │ │ data = data[bytes_sent:] │ │ 380 │ │ │ │ 381 │ │ return length │ │ │ │ /home/spidysenpai/.local/share/uv/tools/google-colab-cli…
+2026-12-22T16:50:34.685Z  recovery.applied     eventId=ev-10 action=cooldown agentAccepted=true done=false
+2026-12-22T16:50:41.044Z  crew.cooldown        until=2026-12-22T17:10:34.684Z waitMin=20
+2026-12-22T17:10:57.791Z  watch.session_lost   eventId=ev-11 attempt=2 step=410 signature=session_lost
+2026-12-22T17:11:21.268Z  incident             id=inc-13 kind=session_lost step=410 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.
+2026-12-22T17:14:21.357Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T17:24:21.404Z  crew.cooldown_started kind=gpu_unavailable minutes=30 until=2026-12-22T17:54:21.404Z reason=[colab] Creating session 'nightwatch'...
+2026-12-22T17:24:21.405Z  recovery.applied     eventId=ev-11 action=cooldown agentAccepted=true done=false
+2026-12-22T17:24:24.117Z  crew.cooldown        until=2026-12-22T17:54:21.404Z waitMin=20
+2026-12-22T17:44:24.218Z  watch.cooling_down   eventId=ev-12 attempt=2 step=410 signature=cooldown
+2026-12-22T17:44:32.712Z  recovery.applied     eventId=ev-12 action=continue agentAccepted=true done=false
+2026-12-22T17:44:35.923Z  crew.cooldown        until=2026-12-22T17:54:21.404Z waitMin=10
+2026-12-22T17:54:23.914Z  watch.session_lost   eventId=ev-13 attempt=2 step=410 signature=session_lost
+2026-12-22T17:54:36.042Z  incident             id=inc-14 kind=session_lost step=410 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.
+2026-12-22T17:54:39.075Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T17:55:19.405Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-22T17:55:51.027Z  recovery.applied     eventId=ev-13 action=new_session agentAccepted=true done=false
+2026-12-22T17:55:59.233Z  watch.crashed        eventId=ev-14 attempt=2 step=0 signature=killed
+2026-12-22T17:56:32.603Z  agent.model_failed   agent=night-sre attempt=1 error=model returned an empty answer
+2026-12-22T17:57:10.303Z  agent.model_failed   agent=night-sre attempt=2 error=model returned an empty answer
+2026-12-22T17:58:12.794Z  crew.cooldown_started kind=crash:killed minutes=10 until=2026-12-22T18:08:12.794Z reason=Session lost incident has occurred 2 times already; stopping to allow crew pause before retry.
+2026-12-22T17:58:12.794Z  incident             id=inc-15 kind=crash:killed step=0
+2026-12-22T17:58:12.795Z  recovery.applied     eventId=ev-14 action=cooldown agentAccepted=true done=false
+2026-12-22T17:58:16.294Z  crew.cooldown        until=2026-12-22T18:08:12.794Z waitMin=10
+2026-12-22T18:08:16.973Z  watch.session_lost   eventId=ev-15 attempt=2 step=410 signature=session_lost
+2026-12-22T18:08:38.924Z  incident             id=inc-16 kind=session_lost step=410 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.
+2026-12-22T18:08:44.341Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T18:23:19.586Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-22T18:23:51.349Z  recovery.applied     eventId=ev-15 action=new_session agentAccepted=true done=false
+2026-12-22T18:23:58.544Z  watch.crashed        eventId=ev-16 attempt=2 step=0 signature=killed
+2026-12-22T18:24:28.127Z  incident             id=inc-17 kind=crash:killed step=0
+2026-12-22T18:24:32.760Z  training.launched    attempt=3 purpose=relaunch after crash:killed resumeFrom=none outputDir=/content/run/out-3 launched=true pid=5128 log=/content/run/train-3.log
+2026-12-22T18:24:32.761Z  recovery.applied     eventId=ev-16 action=relaunch agentAccepted=true done=false
+2026-12-22T18:31:42.157Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-5 sizeMb=153
+2026-12-22T18:36:43.225Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-45 sizeMb=153
+2026-12-22T18:43:57.134Z  watch.probe_via_files error=colab exec gave no result (exit 1, timed out):  step=100 heartbeatAgeSec=13
+2026-12-22T18:46:52.258Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-110 sizeMb=153
+2026-12-22T18:46:52.259Z  watch.running        eventId=ev-17 attempt=3 step=112 loss=0.6188043355941772 signature=healthy
+2026-12-22T18:47:14.716Z  recovery.applied     eventId=ev-17 action=continue agentAccepted=true done=false
+2026-12-22T18:50:31.975Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-135 sizeMb=153
+2026-12-22T18:55:30.521Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-170 sizeMb=153
+2026-12-22T19:00:28.202Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-200 sizeMb=153
+2026-12-22T19:05:26.140Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-235 sizeMb=153
+2026-12-22T19:07:30.417Z  watch.running        eventId=ev-18 attempt=3 step=257 loss=0.5630883574485779 signature=healthy
+2026-12-22T19:07:53.820Z  agent.model_failed   agent=night-sre attempt=1 error=model returned an empty answer
+2026-12-22T19:08:20.186Z  recovery.applied     eventId=ev-18 action=continue agentAccepted=true done=false
+2026-12-22T19:09:17.491Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-265 sizeMb=153
+2026-12-22T19:14:33.607Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-295 sizeMb=153
+2026-12-22T19:17:40.870Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-320 sizeMb=153
+2026-12-22T19:22:35.988Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-350 sizeMb=153
+2026-12-22T19:27:38.658Z  checkpoint.synced    attempt=3 checkpoint=checkpoint-390 sizeMb=153
+2026-12-22T19:29:53.637Z  watch.session_lost   eventId=ev-19 attempt=3 step=410 signature=session_lost
+2026-12-22T19:30:11.459Z  crew.cooldown_started kind=session_lost minutes=10 until=2026-12-22T19:40:11.459Z reason=session_lost has already occurred 3 times in a row (relaunchCounts.session_lost: 3); retrying immediately would likely fail again, so the crew will pause before the next attempt.
+2026-12-22T19:30:11.459Z  incident             id=inc-18 kind=session_lost step=410 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.
+2026-12-22T19:30:11.460Z  recovery.applied     eventId=ev-19 action=cooldown agentAccepted=true done=false
+2026-12-22T19:30:15.129Z  crew.cooldown        until=2026-12-22T19:40:11.459Z waitMin=10
+2026-12-22T19:40:13.636Z  watch.session_lost   eventId=ev-20 attempt=3 step=410 signature=session_lost
+2026-12-22T19:40:32.839Z  incident             id=inc-19 kind=session_lost step=410 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.
+2026-12-22T19:40:38.126Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T19:41:57.109Z  crew.cooldown_started kind=gpu_unavailable minutes=20 until=2026-12-22T20:01:57.109Z reason=[colab] Creating session 'nightwatch'... [colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of…
+2026-12-22T19:41:57.109Z  recovery.applied     eventId=ev-20 action=cooldown agentAccepted=true done=false
+2026-12-22T19:42:00.419Z  crew.cooldown        until=2026-12-22T20:01:57.109Z waitMin=20
+2026-12-22T20:02:02.046Z  watch.session_lost   eventId=ev-21 attempt=3 step=410 signature=session_lost
+2026-12-22T20:02:40.051Z  incident             id=inc-20 kind=session_lost step=410 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.
+2026-12-22T20:02:46.681Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T20:04:06.962Z  crew.cooldown_started kind=gpu_unavailable minutes=30 until=2026-12-22T20:23:44.607Z reason=[colab] Creating session 'nightwatch'... [colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of…
+2026-12-22T20:04:06.963Z  recovery.applied     eventId=ev-21 action=cooldown agentAccepted=true done=false
+2026-12-22T20:04:10.586Z  crew.cooldown        until=2026-12-22T20:23:44.607Z waitMin=20
+2026-12-22T20:23:44.672Z  watch.budget_exhausted eventId=ev-22 attempt=3 step=410 signature=deadline
+2026-12-22T20:24:02.080Z  incident             id=inc-21 kind=budget_exhausted step=410
+2026-12-22T20:24:02.081Z  recovery.applied     eventId=ev-22 action=finish agentAccepted=true done=true
+2026-12-22T20:24:10.213Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-22T20:25:30.413Z  evaluate.failed      attempt=3 error=no GPU for the morning evaluation: [colab] Creating session 'nightwatch'... [colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a b…
+2026-12-22T20:25:30.413Z  evaluate.summary     scored=0
+2026-12-22T20:26:02.760Z  agent.model_failed   agent=morning-reporter attempt=1 error=model returned an empty answer
+2026-12-22T20:26:38.116Z  agent.model_failed   agent=morning-reporter attempt=2 error=model returned an empty answer
+2026-12-22T20:27:44.677Z  agent.model_failed   agent=morning-reporter attempt=3 error=model returned an empty answer
+2026-12-22T20:27:44.678Z  agent.fallback       agent=morning-reporter reason=model returned an empty answer
+2026-12-22T20:27:48.536Z  report.published     path=runs/submission-night-9/morning-report.md

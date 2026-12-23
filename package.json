@@ -1,0 +1,31 @@
+{
+  "name": "finetune-nightwatch",
+  "version": "0.2.0",
+  "description": "An Omega agent crew that builds a QLoRA fine-tune with Tirion, runs it on a Colab GPU overnight, recovers from failures, and writes a morning report.",
+  "license": "MIT",
+  "author": "Aman Kumar Aryan",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "doctor": "node src/cli.ts doctor",
+    "seed": "python3 traps/seed.py",
+    "studio": "bash scripts/studio.sh",
+    "night": "bash scripts/studio.sh --reload off",
+    "chaos": "node src/cli.ts chaos",
+    "report": "node src/cli.ts report",
+    "test": "node --test test/*.test.ts",
+    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

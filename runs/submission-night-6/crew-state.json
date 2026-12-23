@@ -1,0 +1,156 @@
+{
+  "runId": "submission-night-6",
+  "startedAt": "2026-12-22T08:36:35.652Z",
+  "deadlineAt": "2026-12-22T16:36:35.652Z",
+  "build": {
+    "data_gate": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    },
+    "trainer": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    }
+  },
+  "tirionCalls": 0,
+  "config": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_seq_len": 512,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "num_train_epochs": 2,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "bf16": false,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "logging_steps": 1,
+    "eval_steps": 25,
+    "save_steps": 5,
+    "save_total_limit": 2,
+    "seed": 42
+  },
+  "configHistory": [],
+  "attempts": [
+    {
+      "n": 1,
+      "startedAt": "2026-12-22T08:38:52.087Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 512,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": false,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "logging_steps": 1,
+        "eval_steps": 25,
+        "save_steps": 5,
+        "save_total_limit": 2,
+        "seed": 42
+      },
+      "purpose": "initial run with the handed-over config"
+    }
+  ],
+  "maxStepSeen": 0,
+  "synced": [],
+  "incidents": [
+    {
+      "id": "inc-1",
+      "at": "2026-12-22T08:37:27.030Z",
+      "kind": "data_malformed_rows",
+      "detail": "57 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-2",
+      "at": "2026-12-22T08:37:27.030Z",
+      "kind": "data_schema_drift",
+      "detail": "82 rows",
+      "action": "normalized",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-3",
+      "at": "2026-12-22T08:37:27.031Z",
+      "kind": "data_eval_leakage",
+      "detail": "14 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-4",
+      "at": "2026-12-22T08:39:12.421Z",
+      "kind": "session_lost",
+      "step": 0,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    }
+  ],
+  "relaunchCounts": {
+    "session_lost": 1,
+    "gpu_unavailable": 0
+  },
+  "eventSeq": 2,
+  "applied": {
+    "ev-1": {
+      "eventId": "ev-1",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The Colab exec failed with 'Session nightwatch not found' (exit 1), so the runtime is gone rather than the training code failing. There are no checkpoints and step 0, so nothing is lost and no config change is warranted; the handed-over config (fp16, grad checkpointing, batch 1 x accum 8) was never implicated. This is the first session_lost incident, so a fresh session with the same config is the smallest fix that keeps the night alive.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 10,
+      "until": "2026-12-22T08:50:31.844Z"
+    }
+  },
+  "comparisonLaunched": false,
+  "finished": false,
+  "plan": "**Overnight plan — QLoRA fine-tune, Qwen3-4B on T4, 8 hours left, fresh start (no checkpoint to resume from)**\n\n1. Order of work: (a) validate and clean the data, (b) build a held-out eval split, (c) smoke-test the training script for ~20 steps, (d) launch the full 2-epoch run, (e) monitor loss/eval, (f) leave a clean final checkpoint and a short morning summary.\n2. Data check — volume and labels: 3,011 raw rows across 11 categories and 27 intents. Check per-intent counts for severe imbalance (some intents may have very few examples), and confirm every row has a valid, non-empty label from the 27-intent set.\n3. Data check — quality: scan for duplicate rows, empty or malformed inputs/outputs, and inconsistent formatting between rows; a single bad template can poison fp16 training.\n4. Data check — length vs. max_seq_len 512: measure token lengths of the formatted prompts. If a meaningful share exceeds 512 tokens, truncation will silently cut labels or context; flag it rather than change the config.\n5. Data check — eval split: the config has eval_steps=25, which implies an eval set, but the facts don't mention one. The Builder must carve a held-out split (or confirm one exists) before launch, or eval_steps will fail or be meaningless.\n6. Risky setting — fp16=true, bf16=false: this is actually the right choice for a T4 (Turing has no bf16), but fp16 is less stable. Watch for loss spikes, NaN, or overflow in the first ~50 steps; the Builder should keep loss scaling on and log grad norms.\n7. Risky setting — save_steps=5 with save_total_limit=2: with batch 1 × grad accum 8, one optimizer step covers 8 rows, so ~376 steps per epoch and ~750 total. Saving every 5 steps means constant disk writes of 4B-model checkpoints on Colab disk — slow and a disk-space risk. I can't change it, but I'd watch free disk and step time; if it's a bottleneck, I'll report it for a config change.\n8. Risky setting — memory headroom: 4B model in 4-bit plus gradient checkpointing should fit a 16GB T4 at seq len 512 and batch 1, but headroom is thin. Watch for OOM on the longest sequences; if it happens, the fix is a config change (shorter max_seq_len), not a code hack.\n9. Not risky but worth noting: LoRA targets are attention-only (q/k/v/o), r=16, alpha=32, lr 2e-4, cosine with 3% warmup — a conventional, moderate setup. If eval loss plateaus or overfits, that's a config conversation for the morning, not an overnight intervention.\n10. Timing: 8 hours is the budget. After the smoke test, estimate minutes per step; if 2 epochs won't finish comfortably, note it early — do not silently cut epochs.\n11. Builder guidance: keep the handed-over config exactly as-is (I can't change it); make the script resumable from the latest checkpoint since we start fresh tonight; log loss, grad norm, and eval metrics every eval so the morning read is easy; set seed 42 as given.\n12. Morning handoff: final checkpoint, eval metrics, a timeline of any anomalies (NaN events, OOM, disk pressure), and a short list of config items I'd propose changing — nothing changed unilaterally tonight.",
+  "dataReport": {
+    "total": 3011,
+    "kept": 2954,
+    "quarantined": 57,
+    "normalized": 82,
+    "duplicates": 0,
+    "leaked": 14,
+    "longest_kept_chars": 119946
+  },
+  "cooldowns": 1,
+  "cooldownUntil": "2026-12-22T08:50:31.844Z"
+}

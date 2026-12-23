@@ -1,0 +1,227 @@
+{
+  "runId": "night-2",
+  "startedAt": "2026-12-19T13:37:37.509Z",
+  "endedAt": "2026-12-20T07:29:17.592Z",
+  "blocked": null,
+  "gpu": {
+    "name": "nightwatch",
+    "gpu": "Tesla T4",
+    "vramGb": 14.6,
+    "bf16": true,
+    "readyAt": "2026-12-20T07:29:13.840Z"
+  },
+  "data": {
+    "total": 3011,
+    "kept": 2954,
+    "quarantined": 57,
+    "normalized": 82,
+    "duplicates": 0,
+    "leaked": 14,
+    "longest_kept_chars": 119946
+  },
+  "build": {
+    "data_gate": {
+      "passed": true,
+      "tirionPasses": 1,
+      "sessions": [
+        "sess_e27768a3894d2473"
+      ]
+    },
+    "trainer": {
+      "passed": true,
+      "tirionPasses": 2,
+      "sessions": [
+        "sess_b8e6653a51698880",
+        "sess_18df39d3c2d0680c"
+      ]
+    }
+  },
+  "tirionCalls": 5,
+  "attempts": [
+    {
+      "n": 1,
+      "purpose": "initial run with the handed-over config",
+      "resumeFrom": "none",
+      "outcome": "replaced",
+      "startedAt": "2026-12-19T14:09:50.088Z",
+      "endedAt": "2026-12-19T14:15:27.505Z"
+    },
+    {
+      "n": 2,
+      "purpose": "relaunch after Tirion repair of crash:code_error",
+      "resumeFrom": "none",
+      "outcome": "replaced",
+      "startedAt": "2026-12-19T14:15:27.505Z",
+      "endedAt": "2026-12-19T14:17:30.046Z"
+    },
+    {
+      "n": 3,
+      "purpose": "relaunch after Tirion repair of crash:code_error",
+      "resumeFrom": "none",
+      "outcome": "replaced",
+      "startedAt": "2026-12-19T14:17:30.046Z",
+      "endedAt": "2026-12-19T14:18:56.177Z"
+    },
+    {
+      "n": 4,
+      "purpose": "relaunch after crash:oom",
+      "resumeFrom": "none",
+      "outcome": "replaced",
+      "startedAt": "2026-12-19T14:18:56.177Z",
+      "endedAt": "2026-12-19T14:21:40.950Z"
+    },
+    {
+      "n": 5,
+      "purpose": "relaunch after crash:oom",
+      "resumeFrom": "none",
+      "outcome": "replaced",
+      "startedAt": "2026-12-19T14:21:40.950Z",
+      "endedAt": "2026-12-19T16:29:50.571Z"
+    },
+    {
+      "n": 6,
+      "purpose": "relaunch after stalled",
+      "resumeFrom": "none",
+      "outcome": "finish",
+      "startedAt": "2026-12-20T07:29:13.856Z",
+      "endedAt": "2026-12-20T04:11:27.026Z"
+    }
+  ],
+  "configChanges": [
+    {
+      "at": "2026-12-19T14:18:56.177Z",
+      "changes": {
+        "per_device_train_batch_size": 4,
+        "gradient_accumulation_steps": 4
+      },
+      "reason": "Crashed with CUDA OOM at step 0 during the first forward pass (rotary embedding in Qwen3 attention). The GPU (14.56 GiB) had 13.81 GiB in use with only 767 MiB free when a 1.81 GiB allocation failed. Gradient checkpointing and bf16 are already on, so the direct lever is the batch size: per_device_train_batch_size 16 -> 4 cuts activation memory ~4x, and gradient_accumulation_steps 1 -> 4 keeps the effective batch at 16 so training dynamics are unchanged. This is the first relaunch for the oom incident kind (relaunchCounts only shows crash:code_error: 2), so a relaunch is allowed."
+    },
+    {
+      "at": "2026-12-19T14:21:40.950Z",
+      "changes": {
+        "max_seq_len": 1024
+      },
+      "reason": "Crash is OOM at step 0 with a single 26.23 GiB allocation inside scaled_dot_product_attention on a 14.56 GiB GPU. The config has max_seq_len unset (null), so an over-long sample produced a huge attention tensor; gradient_checkpointing and bf16 are already on and batch size is only 4, so the sequence length is the cause. Capping max_seq_len at 1024 bounds that allocation (~0.3 GiB at batch 4) without touching the effective batch (4x4=16) or the learning rate. This is the first oom relaunch, so no stop is required."
+    }
+  ],
+  "finalConfig": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_seq_len": 1024,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 0.002,
+    "num_train_epochs": 2,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "bf16": true,
+    "fp16": false,
+    "gradient_checkpointing": true,
+    "logging_steps": 10,
+    "eval_steps": 25,
+    "save_steps": 25,
+    "save_total_limit": null,
+    "seed": 42
+  },
+  "incidents": [
+    {
+      "at": "2026-12-19T13:51:59.046Z",
+      "kind": "data_malformed_rows",
+      "step": null,
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "at": "2026-12-19T13:51:59.046Z",
+      "kind": "data_schema_drift",
+      "step": null,
+      "action": "normalized",
+      "outcome": "handled before training"
+    },
+    {
+      "at": "2026-12-19T13:51:59.046Z",
+      "kind": "data_eval_leakage",
+      "step": null,
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "at": "2026-12-19T14:13:16.562Z",
+      "kind": "crash:code_error",
+      "step": 0,
+      "action": "tirion_repair",
+      "outcome": "Tirion session sess_b52dcf8083138537 changed mission/work/test_regression.py, mission/work/train.py; contract and regression tests pass. The bug was that `TrainingArguments` in the installed version of `transformers` does not accept `warmup_ratio` directly as an initialization argument (`TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'warmup_ratio'`). \n\nTo fix this, in `work/train.py` we stopped passing `warmup_ratio` directly to `TrainingArguments` and instead computed `warmup_steps = math.ceil(warmup_ratio * max_steps)` derived from the total training steps, passing `warmup_steps` instead while preserving the handed-over config values (`learning_rate 0.002`, `per_device_train_batch_size 16`, `gradi"
+    },
+    {
+      "at": "2026-12-19T14:16:51.428Z",
+      "kind": "crash:code_error",
+      "step": 0,
+      "action": "tirion_repair",
+      "outcome": "Tirion session sess_3c99d4d8bf598186 changed mission/work/train.py; contract and regression tests pass. The bug was that the installed `transformers` version deprecated and removed `evaluation_strategy` in `TrainingArguments`, replacing it with `eval_strategy`. We replaced `evaluation_strategy=\"steps\"` with `eval_strategy=\"steps\"` in `work/train.py`. All contract tests pass successfully."
+    },
+    {
+      "at": "2026-12-19T14:18:56.177Z",
+      "kind": "crash:oom",
+      "step": 0,
+      "action": "relaunch",
+      "outcome": "attempt 4 started"
+    },
+    {
+      "at": "2026-12-19T14:21:40.949Z",
+      "kind": "crash:oom",
+      "step": 0,
+      "action": "relaunch",
+      "outcome": "attempt 5 started"
+    },
+    {
+      "at": "2026-12-19T16:29:50.570Z",
+      "kind": "stalled",
+      "step": 0,
+      "action": "relaunch",
+      "outcome": "attempt 6 started"
+    },
+    {
+      "at": "2026-12-20T04:11:27.026Z",
+      "kind": "budget_exhausted",
+      "step": 0,
+      "action": "finish",
+      "outcome": "finish"
+    },
+    {
+      "at": "2026-12-20T06:39:01.123Z",
+      "kind": "budget_exhausted",
+      "step": 0,
+      "action": "finish",
+      "outcome": "finish"
+    },
+    {
+      "at": "2026-12-20T06:58:24.795Z",
+      "kind": "budget_exhausted",
+      "step": 0,
+      "action": "finish",
+      "outcome": "finish"
+    },
+    {
+      "at": "2026-12-20T07:29:17.561Z",
+      "kind": "budget_exhausted",
+      "step": 0,
+      "action": "finish",
+      "outcome": "finish"
+    }
+  ],
+  "maxStepSeen": 0,
+  "syncedCheckpoints": [],
+  "evaluation": {
+    "evaluated": false,
+    "reason": "no finished attempt with checkpoints on a live GPU session"
+  }
+}

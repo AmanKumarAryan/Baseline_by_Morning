@@ -1,0 +1,10 @@
+{"id":"inc-1","at":"2026-12-20T14:16:56.729Z","kind":"data_malformed_rows","detail":"57 rows","action":"removed from training set","outcome":"handled before training"}
+{"id":"inc-2","at":"2026-12-20T14:16:56.730Z","kind":"data_schema_drift","detail":"82 rows","action":"normalized","outcome":"handled before training"}
+{"id":"inc-3","at":"2026-12-20T14:16:56.730Z","kind":"data_eval_leakage","detail":"14 rows","action":"removed from training set","outcome":"handled before training"}
+{"id":"inc-4","at":"2026-12-20T14:20:45.175Z","kind":"gpu_unavailable","detail":"[colab] Creating session 'nightwatch'...\n\n[colab] Allocation refused (precondition failed). This can mean too many active sessions, or a temporary usage or capacity limit for the requested runtime. Run `colab stop` to free up a session, wait and retry, or try a different accelerator.\n","action":"launch will retry with a new session"}
+{"id":"inc-4","at":"2026-12-20T16:17:52.653Z","kind":"session_lost","step":644,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.\n\n","action":"new_session"}
+{"id":"inc-4","at":"2026-12-20T16:20:12.708Z","kind":"session_lost","step":725,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-5","at":"2026-12-20T16:29:48.773Z","kind":"session_lost","step":644,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-5","at":"2026-12-20T16:32:11.921Z","kind":"session_lost","step":725,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-6","at":"2026-12-20T16:52:13.306Z","kind":"session_lost","step":644,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-7","at":"2026-12-20T17:23:53.170Z","kind":"session_lost","step":644,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"cooldown"}

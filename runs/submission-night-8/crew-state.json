@@ -1,0 +1,409 @@
+{
+  "runId": "submission-night-8",
+  "startedAt": "2026-12-22T10:33:45.967Z",
+  "deadlineAt": "2026-12-22T18:33:45.967Z",
+  "build": {
+    "data_gate": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    },
+    "trainer": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    }
+  },
+  "tirionCalls": 0,
+  "config": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_seq_len": 512,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "num_train_epochs": 2,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "bf16": false,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "logging_steps": 1,
+    "eval_steps": 25,
+    "save_steps": 5,
+    "save_total_limit": 2,
+    "seed": 42
+  },
+  "configHistory": [],
+  "attempts": [
+    {
+      "n": 1,
+      "startedAt": "2026-12-22T10:36:54.990Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 512,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": false,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "logging_steps": 1,
+        "eval_steps": 25,
+        "save_steps": 5,
+        "save_total_limit": 2,
+        "seed": 42
+      },
+      "purpose": "initial run with the handed-over config",
+      "endedAt": "2026-12-22T12:17:16.658Z",
+      "outcome": "replaced"
+    },
+    {
+      "n": 2,
+      "startedAt": "2026-12-22T12:17:16.661Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 512,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": false,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "logging_steps": 1,
+        "eval_steps": 25,
+        "save_steps": 5,
+        "save_total_limit": 2,
+        "seed": 42
+      },
+      "purpose": "resume on a new GPU session after session_lost"
+    }
+  ],
+  "maxStepSeen": 373,
+  "synced": [
+    {
+      "attempt": 2,
+      "name": "checkpoint-5",
+      "step": 5,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-5.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-40",
+      "step": 40,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-40.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-95",
+      "step": 95,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-95.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-125",
+      "step": 125,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-125.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-155",
+      "step": 155,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-155.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-195",
+      "step": 195,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-195.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-235",
+      "step": 235,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-235.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-270",
+      "step": 270,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-270.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-300",
+      "step": 300,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-300.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-325",
+      "step": 325,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-325.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-370",
+      "step": 370,
+      "localPath": "runs/submission-night-8/checkpoints/a2-checkpoint-370.tar"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-1",
+      "at": "2026-12-22T10:36:08.386Z",
+      "kind": "data_malformed_rows",
+      "detail": "57 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-2",
+      "at": "2026-12-22T10:36:08.386Z",
+      "kind": "data_schema_drift",
+      "detail": "82 rows",
+      "action": "normalized",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-3",
+      "at": "2026-12-22T10:36:08.386Z",
+      "kind": "data_eval_leakage",
+      "detail": "14 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-4",
+      "at": "2026-12-22T10:37:18.431Z",
+      "kind": "session_lost",
+      "step": 0,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-5",
+      "at": "2026-12-22T10:50:15.049Z",
+      "kind": "session_lost",
+      "step": 0,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-6",
+      "at": "2026-12-22T11:14:10.802Z",
+      "kind": "session_lost",
+      "step": 0,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-7",
+      "at": "2026-12-22T11:45:54.652Z",
+      "kind": "session_lost",
+      "step": 0,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "cooldown",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-8",
+      "at": "2026-12-22T12:16:21.111Z",
+      "kind": "session_lost",
+      "step": 0,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "attempt 2 started"
+    }
+  ],
+  "relaunchCounts": {
+    "session_lost": 1,
+    "gpu_unavailable": 0
+  },
+  "eventSeq": 9,
+  "applied": {
+    "ev-1": {
+      "eventId": "ev-1",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost due to Colab environment termination; starting a new session to continue training.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 10,
+      "until": "2026-12-22T10:49:54.876Z"
+    },
+    "ev-2": {
+      "eventId": "ev-2",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Colab session 'nightwatch' was not found (likely expired/disconnected); restarting the session will resume training without config changes, as the issue is infrastructure-level rather than config-related.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 20,
+      "until": "2026-12-22T11:11:36.983Z"
+    },
+    "ev-3": {
+      "eventId": "ev-3",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session lost; restarting with a new Colab session.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 30,
+      "until": "2026-12-22T11:45:33.832Z"
+    },
+    "ev-4": {
+      "eventId": "ev-4",
+      "status": "cooling_down",
+      "signature": "cooldown",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The training run is in a cooling_down state, pausing until 2026-12-22T11:45:33.832Z before automatically retrying. No configuration changes are needed at this time.",
+      "changes": {},
+      "done": false
+    },
+    "ev-5": {
+      "eventId": "ev-5",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "session_lost has already been relaunched 3 times; stopping now ensures a crew-mandated cooldown pause before the next attempt.",
+      "changes": {},
+      "done": false,
+      "cooldownMin": 30,
+      "until": "2026-12-22T12:15:54.652Z"
+    },
+    "ev-6": {
+      "eventId": "ev-6",
+      "status": "cooling_down",
+      "signature": "cooldown",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The model is in cooldown pause; continuing will resume training after the pause.",
+      "changes": {},
+      "done": false
+    },
+    "ev-7": {
+      "eventId": "ev-7",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "new_session",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Session 'nightwatch' not found; restarting Colab session to continue training.",
+      "changes": {},
+      "done": false,
+      "attempt": 2,
+      "restoredFrom": null
+    },
+    "ev-8": {
+      "eventId": "ev-8",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Training running healthy with improving metrics and eval losses",
+      "changes": {},
+      "done": false
+    },
+    "ev-9": {
+      "eventId": "ev-9",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Training is running normally with no issues detected; no intervention needed.",
+      "changes": {},
+      "done": false
+    }
+  },
+  "comparisonLaunched": false,
+  "finished": false,
+  "plan": "MODEL_UNAVAILABLE",
+  "dataReport": {
+    "total": 3011,
+    "kept": 2954,
+    "quarantined": 57,
+    "normalized": 82,
+    "duplicates": 0,
+    "leaked": 14,
+    "longest_kept_chars": 119946
+  },
+  "cooldowns": 0,
+  "cooldownUntil": "2026-12-22T12:15:54.652Z",
+  "session": {
+    "name": "nightwatch",
+    "gpu": "Tesla T4",
+    "vramGb": 14.6,
+    "bf16": true,
+    "readyAt": "2026-12-22T12:17:16.654Z"
+  },
+  "lastHeartbeat": {
+    "ts": 1797944993.4069357,
+    "step": 373,
+    "loss": 0.5632954835891724,
+    "learning_rate": 0.00010416129881057987,
+    "epoch": 1.008124576844956,
+    "gpu_mem_gb": 3.37
+  }
+}

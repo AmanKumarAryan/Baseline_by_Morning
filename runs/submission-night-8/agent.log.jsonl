@@ -1,0 +1,68 @@
+{"ts":"2026-12-22T10:33:45.974Z","shiftId":"submission-night-8","event":"night.started","budgetHours":8,"deadlineAt":"2026-12-22T18:33:45.967Z","rawRows":3011}
+{"ts":"2026-12-22T10:34:04.627Z","shiftId":"submission-night-8","event":"agent.model_failed","agent":"night-lead","attempt":1,"error":"fetch failed"}
+{"ts":"2026-12-22T10:35:05.957Z","shiftId":"submission-night-8","event":"agent.model_failed","agent":"night-lead","attempt":2,"error":"model returned an empty answer"}
+{"ts":"2026-12-22T10:36:01.489Z","shiftId":"submission-night-8","event":"agent.model_failed","agent":"night-lead","attempt":3,"error":"fetch failed"}
+{"ts":"2026-12-22T10:36:01.490Z","shiftId":"submission-night-8","event":"agent.fallback","agent":"night-lead","reason":"fetch failed"}
+{"ts":"2026-12-22T10:36:01.529Z","shiftId":"submission-night-8","event":"plan.recorded","chars":17}
+{"ts":"2026-12-22T10:36:08.119Z","shiftId":"submission-night-8","event":"build.already_green","stage":"data_gate"}
+{"ts":"2026-12-22T10:36:08.386Z","shiftId":"submission-night-8","event":"incident","id":"inc-1","kind":"data_malformed_rows","detail":"57 rows"}
+{"ts":"2026-12-22T10:36:08.386Z","shiftId":"submission-night-8","event":"incident","id":"inc-2","kind":"data_schema_drift","detail":"82 rows"}
+{"ts":"2026-12-22T10:36:08.386Z","shiftId":"submission-night-8","event":"incident","id":"inc-3","kind":"data_eval_leakage","detail":"14 rows"}
+{"ts":"2026-12-22T10:36:08.387Z","shiftId":"submission-night-8","event":"data_gate.done","total":3011,"kept":2954,"quarantined":57,"normalized":82,"duplicates":0,"leaked":14,"longest_kept_chars":119946}
+{"ts":"2026-12-22T10:36:11.524Z","shiftId":"submission-night-8","event":"build.already_green","stage":"trainer"}
+{"ts":"2026-12-22T10:36:15.295Z","shiftId":"submission-night-8","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T10:36:50.143Z","shiftId":"submission-night-8","event":"incident","id":"inc-4","kind":"gpu_unavailable","detail":"[colab] Creating session 'nightwatch'...\nEnter the authorization code: \n\nTo authorize colab-cli, visit this URL in any browser:\n\n  https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=764086051850-6qr4p6gpi6hn506pt8ejuq83di341hur.apps.googleusercontent.com&redirect_uri=https%3A%2F%2Fsdk.cloud.google.com%2Fapplicationdefaultauthcode.html&scope=openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2F"}
+{"ts":"2026-12-22T10:36:55.720Z","shiftId":"submission-night-8","event":"training.launch_failed","error":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T10:37:03.534Z","shiftId":"submission-night-8","event":"watch.session_lost","eventId":"ev-1","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T10:37:18.431Z","shiftId":"submission-night-8","event":"incident","id":"inc-4","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T10:37:19.182Z","shiftId":"submission-night-8","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T10:39:54.876Z","shiftId":"submission-night-8","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":10,"until":"2026-12-22T10:49:54.876Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Allocation request for T4 timed out. Run `colab sessions` to check if an assignment succeeded on the server, or set COLAB_CLI_REQUEST_TIMEOUT to allow a longer wait.\n"}
+{"ts":"2026-12-22T10:39:54.876Z","shiftId":"submission-night-8","event":"recovery.applied","eventId":"ev-1","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T10:39:54.899Z","shiftId":"submission-night-8","event":"crew.cooldown","until":"2026-12-22T10:49:54.876Z","waitMin":10}
+{"ts":"2026-12-22T10:47:58.881Z","shiftId":"submission-night-8","event":"crew.cooldown","until":"2026-12-22T10:49:54.876Z","waitMin":2}
+{"ts":"2026-12-22T10:49:56.268Z","shiftId":"submission-night-8","event":"watch.session_lost","eventId":"ev-2","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T10:50:15.050Z","shiftId":"submission-night-8","event":"incident","id":"inc-5","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T10:50:15.889Z","shiftId":"submission-night-8","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T10:51:36.983Z","shiftId":"submission-night-8","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":20,"until":"2026-12-22T11:11:36.983Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T10:51:36.984Z","shiftId":"submission-night-8","event":"recovery.applied","eventId":"ev-2","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T10:51:37.009Z","shiftId":"submission-night-8","event":"crew.cooldown","until":"2026-12-22T11:11:36.983Z","waitMin":20}
+{"ts":"2026-12-22T11:11:38.371Z","shiftId":"submission-night-8","event":"watch.session_lost","eventId":"ev-3","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T11:12:39.765Z","shiftId":"submission-night-8","event":"agent.model_failed","agent":"night-sre","attempt":1,"error":"fetch failed"}
+{"ts":"2026-12-22T11:13:05.281Z","shiftId":"submission-night-8","event":"agent.model_failed","agent":"night-sre","attempt":2,"error":"fetch failed"}
+{"ts":"2026-12-22T11:14:10.802Z","shiftId":"submission-night-8","event":"incident","id":"inc-6","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T11:14:11.424Z","shiftId":"submission-night-8","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T11:15:33.832Z","shiftId":"submission-night-8","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T11:45:33.832Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T11:15:33.833Z","shiftId":"submission-night-8","event":"recovery.applied","eventId":"ev-3","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T11:15:33.862Z","shiftId":"submission-night-8","event":"crew.cooldown","until":"2026-12-22T11:45:33.832Z","waitMin":20}
+{"ts":"2026-12-22T11:35:33.975Z","shiftId":"submission-night-8","event":"watch.cooling_down","eventId":"ev-4","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T11:35:46.408Z","shiftId":"submission-night-8","event":"recovery.applied","eventId":"ev-4","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T11:35:54.409Z","shiftId":"submission-night-8","event":"crew.cooldown","until":"2026-12-22T11:45:33.832Z","waitMin":10}
+{"ts":"2026-12-22T11:45:36.002Z","shiftId":"submission-night-8","event":"watch.session_lost","eventId":"ev-5","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T11:45:54.652Z","shiftId":"submission-night-8","event":"crew.cooldown_started","kind":"session_lost","minutes":30,"until":"2026-12-22T12:15:54.652Z","reason":"session_lost has already been relaunched 3 times; stopping now ensures a crew-mandated cooldown pause before the next attempt."}
+{"ts":"2026-12-22T11:45:54.652Z","shiftId":"submission-night-8","event":"incident","id":"inc-7","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T11:45:54.653Z","shiftId":"submission-night-8","event":"recovery.applied","eventId":"ev-5","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T11:45:54.693Z","shiftId":"submission-night-8","event":"crew.cooldown","until":"2026-12-22T12:15:54.652Z","waitMin":20}
+{"ts":"2026-12-22T12:05:54.810Z","shiftId":"submission-night-8","event":"watch.cooling_down","eventId":"ev-6","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T12:06:12.067Z","shiftId":"submission-night-8","event":"recovery.applied","eventId":"ev-6","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T12:06:33.921Z","shiftId":"submission-night-8","event":"crew.cooldown","until":"2026-12-22T12:15:54.652Z","waitMin":9}
+{"ts":"2026-12-22T12:15:57.535Z","shiftId":"submission-night-8","event":"watch.session_lost","eventId":"ev-7","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T12:16:21.112Z","shiftId":"submission-night-8","event":"incident","id":"inc-8","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T12:16:22.901Z","shiftId":"submission-night-8","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T12:17:16.655Z","shiftId":"submission-night-8","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":112.3}
+{"ts":"2026-12-22T12:17:28.683Z","shiftId":"submission-night-8","event":"training.launched","attempt":"2","purpose":"resume on a new GPU session after session_lost","resumeFrom":"none","outputDir":"/content/run/out-1","launched":true,"pid":694,"log":"/content/run/train-2.log"}
+{"ts":"2026-12-22T12:17:28.684Z","shiftId":"submission-night-8","event":"recovery.applied","eventId":"ev-7","action":"new_session","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T12:22:23.531Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-5","sizeMb":153}
+{"ts":"2026-12-22T12:29:34.684Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-40","sizeMb":153}
+{"ts":"2026-12-22T12:34:41.979Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-95","sizeMb":153}
+{"ts":"2026-12-22T12:39:59.153Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-125","sizeMb":153}
+{"ts":"2026-12-22T12:39:59.156Z","shiftId":"submission-night-8","event":"watch.running","eventId":"ev-8","attempt":2,"step":127,"loss":0.5444794297218323,"signature":"healthy"}
+{"ts":"2026-12-22T12:40:23.743Z","shiftId":"submission-night-8","event":"recovery.applied","eventId":"ev-8","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T12:44:01.326Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-155","sizeMb":153}
+{"ts":"2026-12-22T12:49:31.985Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-195","sizeMb":153}
+{"ts":"2026-12-22T12:54:13.104Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-235","sizeMb":153}
+{"ts":"2026-12-22T12:58:39.474Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-270","sizeMb":153}
+{"ts":"2026-12-22T13:03:41.204Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-300","sizeMb":153}
+{"ts":"2026-12-22T13:03:41.207Z","shiftId":"submission-night-8","event":"watch.running","eventId":"ev-9","attempt":2,"step":300,"loss":0.6131069660186768,"signature":"healthy"}
+{"ts":"2026-12-22T13:03:56.206Z","shiftId":"submission-night-8","event":"recovery.applied","eventId":"ev-9","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T13:07:42.908Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-325","sizeMb":153}
+{"ts":"2026-12-22T13:12:44.085Z","shiftId":"submission-night-8","event":"checkpoint.synced","attempt":2,"checkpoint":"checkpoint-370","sizeMb":153}

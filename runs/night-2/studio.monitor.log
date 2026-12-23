@@ -1,0 +1,9 @@
+Studio runs your project's code with your user account's files, network and environment (including model API keys); it removes only Omega's own platform credentials. It is not a sandbox; open only projects you trust.
+Omega Studio · running on this machine · Ctrl-C stops it
+Open http://127.0.0.1:4191/
+  The key is left out because this output is not a terminal; it is in .omega/studio.key, readable only by you.
+  To print a working link with the key, run this in the project: echo "http://127.0.0.1:4191/#t=$(cat .omega/studio.key)"
+Entries: nightwatch (1 of 1 ready) · worker pid 529115, not watching for changes
+Runs are kept in /home/spidysenpai/Documents/Hackathon/baseline-by-morning/.omega/studio/studio.sqlite (this machine only)
+(node:529115) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,100 @@
+{"ts":"2026-12-19T13:37:37.512Z","shiftId":"night-2","event":"night.started","budgetHours":6.5,"deadlineAt":"2026-12-19T20:07:37.509Z","rawRows":3011}
+{"ts":"2026-12-19T13:38:59.500Z","shiftId":"night-2","event":"plan.recorded","chars":2315}
+{"ts":"2026-12-19T13:38:59.700Z","shiftId":"night-2","event":"tirion.started","task":"data_gate","label":"01-data_gate","model":"google/gemini-3.6-flash"}
+{"ts":"2026-12-19T13:51:36.716Z","shiftId":"night-2","event":"tirion.model_exhausted","model":"gemini-3.6-flash","next":"gemini-3.5-flash-lite"}
+{"ts":"2026-12-19T13:51:36.716Z","shiftId":"night-2","event":"tirion.started","task":"data_gate","label":"01-data_gate","model":"google/gemini-3.5-flash-lite"}
+{"ts":"2026-12-19T13:51:58.656Z","shiftId":"night-2","event":"tirion.finished","task":"data_gate","sessionId":"sess_e27768a3894d2473","model":"gemini-3.5-flash-lite","exitCode":0,"outcome":"completed","timedOut":false,"durationSec":22,"toolCalls":8,"costUsd":0.0214,"changedFiles":["mission/work/data_gate.py"]}
+{"ts":"2026-12-19T13:51:58.909Z","shiftId":"night-2","event":"contract_tests","stage":"data_gate","passed":true,"pass":1}
+{"ts":"2026-12-19T13:51:59.046Z","shiftId":"night-2","event":"incident","id":"inc-1","kind":"data_malformed_rows","detail":"57 rows"}
+{"ts":"2026-12-19T13:51:59.046Z","shiftId":"night-2","event":"incident","id":"inc-2","kind":"data_schema_drift","detail":"82 rows"}
+{"ts":"2026-12-19T13:51:59.046Z","shiftId":"night-2","event":"incident","id":"inc-3","kind":"data_eval_leakage","detail":"14 rows"}
+{"ts":"2026-12-19T13:51:59.047Z","shiftId":"night-2","event":"data_gate.done","total":3011,"kept":2954,"quarantined":57,"normalized":82,"duplicates":0,"leaked":14,"longest_kept_chars":119946}
+{"ts":"2026-12-19T13:51:59.143Z","shiftId":"night-2","event":"tirion.started","task":"trainer","label":"02-trainer","model":"google/gemini-3.5-flash-lite"}
+{"ts":"2026-12-19T14:04:09.010Z","shiftId":"night-2","event":"tirion.failed","task":"trainer","sessionId":"sess_b8e6653a51698880","model":"gemini-3.5-flash-lite","exitCode":1,"outcome":"incomplete","timedOut":false,"durationSec":730,"toolCalls":81,"costUsd":0.2006,"changedFiles":["mission/work/evaluate.py","mission/work/heartbeat.py","mission/work/train.py"]}
+{"ts":"2026-12-19T14:04:09.229Z","shiftId":"night-2","event":"contract_tests","stage":"trainer","passed":false,"pass":1}
+{"ts":"2026-12-19T14:04:09.279Z","shiftId":"night-2","event":"tirion.started","task":"trainer","label":"03-trainer","model":"google/gemini-3.5-flash-lite"}
+{"ts":"2026-12-19T14:09:07.765Z","shiftId":"night-2","event":"tirion.finished","task":"trainer","sessionId":"sess_18df39d3c2d0680c","model":"gemini-3.5-flash-lite","exitCode":0,"outcome":"completed","timedOut":false,"durationSec":298,"toolCalls":41,"costUsd":0.0785,"changedFiles":["mission/work/evaluate.py","mission/work/train.py"]}
+{"ts":"2026-12-19T14:09:07.944Z","shiftId":"night-2","event":"contract_tests","stage":"trainer","passed":true,"pass":2}
+{"ts":"2026-12-19T14:09:08.570Z","shiftId":"night-2","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-19T14:09:50.030Z","shiftId":"night-2","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":112.3}
+{"ts":"2026-12-19T14:09:54.392Z","shiftId":"night-2","event":"training.launched","attempt":"1","purpose":"initial run with the handed-over config","resumeFrom":"none","outputDir":"/content/run/out-1","launched":true,"pid":2268,"log":"/content/run/train-1.log"}
+{"ts":"2026-12-19T14:13:10.115Z","shiftId":"night-2","event":"watch.crashed","eventId":"ev-1","attempt":1,"step":0,"signature":"code_error"}
+{"ts":"2026-12-19T14:13:16.563Z","shiftId":"night-2","event":"incident","id":"inc-4","kind":"crash:code_error","step":0,"detail":"        report_to=[] |     ) | TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'warmup_ratio'"}
+{"ts":"2026-12-19T14:13:16.569Z","shiftId":"night-2","event":"tirion.started","task":"repair","label":"04-repair","model":"google/gemini-3.5-flash-lite"}
+{"ts":"2026-12-19T14:15:08.886Z","shiftId":"night-2","event":"tirion.finished","task":"repair","sessionId":"sess_b52dcf8083138537","model":"gemini-3.5-flash-lite","exitCode":0,"outcome":"completed","timedOut":false,"durationSec":112,"toolCalls":27,"costUsd":0.041,"changedFiles":["mission/work/test_regression.py","mission/work/train.py"]}
+{"ts":"2026-12-19T14:15:09.071Z","shiftId":"night-2","event":"repair.accepted","sessionId":"sess_b52dcf8083138537","changedFiles":["mission/work/test_regression.py","mission/work/train.py"]}
+{"ts":"2026-12-19T14:15:27.504Z","shiftId":"night-2","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":104.8}
+{"ts":"2026-12-19T14:15:31.392Z","shiftId":"night-2","event":"training.launched","attempt":"2","purpose":"relaunch after Tirion repair of crash:code_error","resumeFrom":"none","outputDir":"/content/run/out-1","launched":true,"pid":3698,"log":"/content/run/train-2.log"}
+{"ts":"2026-12-19T14:15:31.392Z","shiftId":"night-2","event":"recovery.applied","eventId":"ev-1","action":"tirion_repair","agentAccepted":true,"done":false}
+{"ts":"2026-12-19T14:16:38.006Z","shiftId":"night-2","event":"watch.crashed","eventId":"ev-2","attempt":2,"step":0,"signature":"code_error"}
+{"ts":"2026-12-19T14:16:51.428Z","shiftId":"night-2","event":"incident","id":"inc-5","kind":"crash:code_error","step":0,"detail":"        report_to=[] |     ) | TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'evaluation_strategy'"}
+{"ts":"2026-12-19T14:16:51.435Z","shiftId":"night-2","event":"tirion.started","task":"repair","label":"05-repair","model":"google/gemini-3.5-flash-lite"}
+{"ts":"2026-12-19T14:17:13.485Z","shiftId":"night-2","event":"tirion.finished","task":"repair","sessionId":"sess_3c99d4d8bf598186","model":"gemini-3.5-flash-lite","exitCode":0,"outcome":"completed","timedOut":false,"durationSec":22,"toolCalls":13,"costUsd":0.0183,"changedFiles":["mission/work/train.py"]}
+{"ts":"2026-12-19T14:17:13.665Z","shiftId":"night-2","event":"repair.accepted","sessionId":"sess_3c99d4d8bf598186","changedFiles":["mission/work/train.py"]}
+{"ts":"2026-12-19T14:17:30.046Z","shiftId":"night-2","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":104.8}
+{"ts":"2026-12-19T14:17:32.732Z","shiftId":"night-2","event":"training.launched","attempt":"3","purpose":"relaunch after Tirion repair of crash:code_error","resumeFrom":"none","outputDir":"/content/run/out-1","launched":true,"pid":4217,"log":"/content/run/train-3.log"}
+{"ts":"2026-12-19T14:17:32.732Z","shiftId":"night-2","event":"recovery.applied","eventId":"ev-2","action":"tirion_repair","agentAccepted":true,"done":false}
+{"ts":"2026-12-19T14:18:41.779Z","shiftId":"night-2","event":"watch.crashed","eventId":"ev-3","attempt":3,"step":0,"signature":"oom"}
+{"ts":"2026-12-19T14:18:56.177Z","shiftId":"night-2","event":"incident","id":"inc-6","kind":"crash:oom","step":0,"detail":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.81 GiB. GPU 0 has a total capacity of 14.56 GiB of which 767.81 MiB is free. Including non-PyTorch memory, this process has 13.81 GiB memory in use. Of the allocated memory 11.80 GiB is allocated by PyTorch, and 1.89 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_"}
+{"ts":"2026-12-19T14:18:59.834Z","shiftId":"night-2","event":"training.launched","attempt":"4","purpose":"relaunch after crash:oom","resumeFrom":"none","outputDir":"/content/run/out-4","launched":true,"pid":4592,"log":"/content/run/train-4.log"}
+{"ts":"2026-12-19T14:18:59.835Z","shiftId":"night-2","event":"recovery.applied","eventId":"ev-3","action":"relaunch","agentAccepted":true,"done":false}
+{"ts":"2026-12-19T14:21:16.660Z","shiftId":"night-2","event":"watch.crashed","eventId":"ev-4","attempt":4,"step":0,"signature":"oom"}
+{"ts":"2026-12-19T14:21:40.949Z","shiftId":"night-2","event":"incident","id":"inc-7","kind":"crash:oom","step":0,"detail":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 26.23 GiB. GPU 0 has a total capacity of 14.56 GiB of which 3.67 GiB is free. Including non-PyTorch memory, this process has 10.89 GiB memory in use. Of the allocated memory 9.49 GiB is allocated by PyTorch, and 1.27 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CO"}
+{"ts":"2026-12-19T14:21:43.801Z","shiftId":"night-2","event":"training.launched","attempt":"5","purpose":"relaunch after crash:oom","resumeFrom":"none","outputDir":"/content/run/out-5","launched":true,"pid":5280,"log":"/content/run/train-5.log"}
+{"ts":"2026-12-19T14:21:43.801Z","shiftId":"night-2","event":"recovery.applied","eventId":"ev-4","action":"relaunch","agentAccepted":true,"done":false}
+{"ts":"2026-12-19T15:44:06.076Z","shiftId":"night-2","event":"night.reopened","budgetHours":6.5,"deadlineAt":"2026-12-19T20:07:37.509Z","rawRows":3011}
+{"ts":"2026-12-19T16:28:35.996Z","shiftId":"night-2","event":"plan.recorded","chars":2579}
+{"ts":"2026-12-19T16:28:36.330Z","shiftId":"night-2","event":"data_gate.done","total":3011,"kept":2954,"quarantined":57,"normalized":82,"duplicates":0,"leaked":14,"longest_kept_chars":119946}
+{"ts":"2026-12-19T16:28:37.529Z","shiftId":"night-2","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-19T16:29:17.692Z","shiftId":"night-2","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":112.3}
+{"ts":"2026-12-19T16:29:22.626Z","shiftId":"night-2","event":"training.launched","attempt":"5","purpose":"relaunch after crash:oom","resumeFrom":"none","outputDir":"/content/run/out-5","launched":true,"pid":589,"log":"/content/run/train-5.log"}
+{"ts":"2026-12-19T16:29:28.100Z","shiftId":"night-2","event":"watch.stalled","eventId":"ev-5","attempt":5,"step":0,"signature":"no_heartbeat"}
+{"ts":"2026-12-19T16:29:50.571Z","shiftId":"night-2","event":"incident","id":"inc-8","kind":"stalled","step":0,"detail":""}
+{"ts":"2026-12-19T16:29:59.683Z","shiftId":"night-2","event":"training.launched","attempt":"6","purpose":"relaunch after stalled","resumeFrom":"none","outputDir":"/content/run/out-6","launched":true,"pid":790,"log":"/content/run/train-6.log"}
+{"ts":"2026-12-19T16:29:59.683Z","shiftId":"night-2","event":"recovery.applied","eventId":"ev-5","action":"relaunch","agentAccepted":true,"done":false}
+{"ts":"2026-12-19T17:25:03.661Z","shiftId":"night-2","event":"night.reopened","budgetHours":6.5,"deadlineAt":"2026-12-19T20:07:37.509Z","rawRows":3011}
+{"ts":"2026-12-19T17:27:11.614Z","shiftId":"night-2","event":"plan.recorded","chars":2797}
+{"ts":"2026-12-19T17:27:11.881Z","shiftId":"night-2","event":"data_gate.done","total":3011,"kept":2954,"quarantined":57,"normalized":82,"duplicates":0,"leaked":14,"longest_kept_chars":119946}
+{"ts":"2026-12-19T17:27:12.804Z","shiftId":"night-2","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-19T17:27:52.973Z","shiftId":"night-2","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":112.3}
+{"ts":"2026-12-19T17:27:56.922Z","shiftId":"night-2","event":"training.launched","attempt":"6","purpose":"relaunch after stalled","resumeFrom":"none","outputDir":"/content/run/out-6","launched":true,"pid":1706,"log":"/content/run/train-6.log"}
+{"ts":"2026-12-20T04:09:20.962Z","shiftId":"night-2","event":"night.reopened","budgetHours":6.5,"deadlineAt":"2026-12-19T20:07:37.509Z","rawRows":3011}
+{"ts":"2026-12-20T04:10:26.893Z","shiftId":"night-2","event":"plan.recorded","chars":3377}
+{"ts":"2026-12-20T04:10:27.258Z","shiftId":"night-2","event":"data_gate.done","total":3011,"kept":2954,"quarantined":57,"normalized":82,"duplicates":0,"leaked":14,"longest_kept_chars":119946}
+{"ts":"2026-12-20T04:10:28.674Z","shiftId":"night-2","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-20T04:11:13.406Z","shiftId":"night-2","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":112.3}
+{"ts":"2026-12-20T04:11:15.485Z","shiftId":"night-2","event":"training.launched","attempt":"6","purpose":"relaunch after stalled","resumeFrom":"none","outputDir":"/content/run/out-6","launched":true,"pid":1187,"log":"/content/run/train-6.log"}
+{"ts":"2026-12-20T04:11:15.517Z","shiftId":"night-2","event":"watch.budget_exhausted","eventId":"ev-6","attempt":6,"step":0,"signature":"deadline"}
+{"ts":"2026-12-20T04:11:27.026Z","shiftId":"night-2","event":"incident","id":"inc-9","kind":"budget_exhausted","step":0,"detail":""}
+{"ts":"2026-12-20T04:11:27.027Z","shiftId":"night-2","event":"recovery.applied","eventId":"ev-6","action":"finish","agentAccepted":true,"done":true}
+{"ts":"2026-12-20T04:13:18.300Z","shiftId":"night-2","event":"report.published","path":"runs/night-2/morning-report.md"}
+{"ts":"2026-12-20T06:37:07.203Z","shiftId":"night-2","event":"night.reopened","budgetHours":6.5,"deadlineAt":"2026-12-19T20:07:37.509Z","rawRows":3011}
+{"ts":"2026-12-20T06:38:15.600Z","shiftId":"night-2","event":"plan.recorded","chars":2215}
+{"ts":"2026-12-20T06:38:15.828Z","shiftId":"night-2","event":"data_gate.done","total":3011,"kept":2954,"quarantined":57,"normalized":82,"duplicates":0,"leaked":14,"longest_kept_chars":119946}
+{"ts":"2026-12-20T06:38:16.607Z","shiftId":"night-2","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-20T06:38:55.693Z","shiftId":"night-2","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":112.3}
+{"ts":"2026-12-20T06:38:58.177Z","shiftId":"night-2","event":"training.launched","attempt":"6","purpose":"relaunch after stalled","resumeFrom":"none","outputDir":"/content/run/out-6","launched":true,"pid":955,"log":"/content/run/train-6.log"}
+{"ts":"2026-12-20T06:38:58.200Z","shiftId":"night-2","event":"watch.budget_exhausted","eventId":"ev-7","attempt":6,"step":0,"signature":"deadline"}
+{"ts":"2026-12-20T06:39:01.123Z","shiftId":"night-2","event":"incident","id":"inc-10","kind":"budget_exhausted","step":0,"detail":""}
+{"ts":"2026-12-20T06:39:01.123Z","shiftId":"night-2","event":"recovery.applied","eventId":"ev-7","action":"finish","agentAccepted":true,"done":true}
+{"ts":"2026-12-20T06:40:53.130Z","shiftId":"night-2","event":"report.published","path":"runs/night-2/morning-report.md"}
+{"ts":"2026-12-20T06:56:51.271Z","shiftId":"night-2","event":"night.reopened","budgetHours":6.5,"deadlineAt":"2026-12-19T20:07:37.509Z","rawRows":3011}
+{"ts":"2026-12-20T06:57:39.462Z","shiftId":"night-2","event":"plan.recorded","chars":2652}
+{"ts":"2026-12-20T06:57:39.669Z","shiftId":"night-2","event":"data_gate.done","total":3011,"kept":2954,"quarantined":57,"normalized":82,"duplicates":0,"leaked":14,"longest_kept_chars":119946}
+{"ts":"2026-12-20T06:57:40.226Z","shiftId":"night-2","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-20T06:58:19.119Z","shiftId":"night-2","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":112.3}
+{"ts":"2026-12-20T06:58:21.638Z","shiftId":"night-2","event":"training.launched","attempt":"6","purpose":"relaunch after stalled","resumeFrom":"none","outputDir":"/content/run/out-6","launched":true,"pid":1118,"log":"/content/run/train-6.log"}
+{"ts":"2026-12-20T06:58:21.659Z","shiftId":"night-2","event":"watch.budget_exhausted","eventId":"ev-8","attempt":6,"step":0,"signature":"deadline"}
+{"ts":"2026-12-20T06:58:24.795Z","shiftId":"night-2","event":"incident","id":"inc-11","kind":"budget_exhausted","step":0,"detail":""}
+{"ts":"2026-12-20T06:58:24.796Z","shiftId":"night-2","event":"recovery.applied","eventId":"ev-8","action":"finish","agentAccepted":true,"done":true}
+{"ts":"2026-12-20T06:59:34.786Z","shiftId":"night-2","event":"report.published","path":"runs/night-2/morning-report.md"}
+{"ts":"2026-12-20T07:27:18.425Z","shiftId":"night-2","event":"night.reopened","budgetHours":6.5,"deadlineAt":"2026-12-19T20:07:37.509Z","rawRows":3011}
+{"ts":"2026-12-20T07:28:20.762Z","shiftId":"night-2","event":"plan.recorded","chars":3346}
+{"ts":"2026-12-20T07:28:20.935Z","shiftId":"night-2","event":"data_gate.done","total":3011,"kept":2954,"quarantined":57,"normalized":82,"duplicates":0,"leaked":14,"longest_kept_chars":119946}
+{"ts":"2026-12-20T07:28:22.525Z","shiftId":"night-2","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-20T07:29:13.841Z","shiftId":"night-2","event":"colab.preflight","ready":true,"gpu":"Tesla T4","vramGb":14.6,"bf16":true,"diskFreeGb":112.3}
+{"ts":"2026-12-20T07:29:15.327Z","shiftId":"night-2","event":"training.launched","attempt":"6","purpose":"relaunch after stalled","resumeFrom":"none","outputDir":"/content/run/out-6","launched":true,"pid":662,"log":"/content/run/train-6.log"}
+{"ts":"2026-12-20T07:29:15.343Z","shiftId":"night-2","event":"watch.budget_exhausted","eventId":"ev-9","attempt":6,"step":0,"signature":"deadline"}
+{"ts":"2026-12-20T07:29:17.561Z","shiftId":"night-2","event":"incident","id":"inc-12","kind":"budget_exhausted","step":0,"detail":""}
+{"ts":"2026-12-20T07:29:17.561Z","shiftId":"night-2","event":"recovery.applied","eventId":"ev-9","action":"finish","agentAccepted":true,"done":true}
+{"ts":"2026-12-20T07:31:02.787Z","shiftId":"night-2","event":"report.published","path":"runs/night-2/morning-report.md"}

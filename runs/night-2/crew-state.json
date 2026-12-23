@@ -1,0 +1,552 @@
+{
+  "runId": "night-2",
+  "startedAt": "2026-12-19T13:37:37.509Z",
+  "deadlineAt": "2026-12-19T20:07:37.509Z",
+  "build": {
+    "data_gate": {
+      "passes": 1,
+      "passed": true,
+      "sessions": [
+        "sess_e27768a3894d2473"
+      ]
+    },
+    "trainer": {
+      "passes": 2,
+      "passed": true,
+      "sessions": [
+        "sess_b8e6653a51698880",
+        "sess_18df39d3c2d0680c"
+      ]
+    }
+  },
+  "tirionCalls": 5,
+  "config": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_seq_len": 1024,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 0.002,
+    "num_train_epochs": 2,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "bf16": true,
+    "fp16": false,
+    "gradient_checkpointing": true,
+    "logging_steps": 10,
+    "eval_steps": 25,
+    "save_steps": 25,
+    "save_total_limit": null,
+    "seed": 42
+  },
+  "configHistory": [
+    {
+      "at": "2026-12-19T14:18:56.177Z",
+      "changes": {
+        "per_device_train_batch_size": 4,
+        "gradient_accumulation_steps": 4
+      },
+      "reason": "Crashed with CUDA OOM at step 0 during the first forward pass (rotary embedding in Qwen3 attention). The GPU (14.56 GiB) had 13.81 GiB in use with only 767 MiB free when a 1.81 GiB allocation failed. Gradient checkpointing and bf16 are already on, so the direct lever is the batch size: per_device_train_batch_size 16 -> 4 cuts activation memory ~4x, and gradient_accumulation_steps 1 -> 4 keeps the effective batch at 16 so training dynamics are unchanged. This is the first relaunch for the oom incident kind (relaunchCounts only shows crash:code_error: 2), so a relaunch is allowed."
+    },
+    {
+      "at": "2026-12-19T14:21:40.950Z",
+      "changes": {
+        "max_seq_len": 1024
+      },
+      "reason": "Crash is OOM at step 0 with a single 26.23 GiB allocation inside scaled_dot_product_attention on a 14.56 GiB GPU. The config has max_seq_len unset (null), so an over-long sample produced a huge attention tensor; gradient_checkpointing and bf16 are already on and batch size is only 4, so the sequence length is the cause. Capping max_seq_len at 1024 bounds that allocation (~0.3 GiB at batch 4) without touching the effective batch (4x4=16) or the learning rate. This is the first oom relaunch, so no stop is required."
+    }
+  ],
+  "attempts": [
+    {
+      "n": 1,
+      "startedAt": "2026-12-19T14:09:50.088Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": null,
+        "per_device_train_batch_size": 16,
+        "gradient_accumulation_steps": 1,
+        "learning_rate": 0.002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": true,
+        "fp16": false,
+        "gradient_checkpointing": true,
+        "logging_steps": 10,
+        "eval_steps": 50,
+        "save_steps": 50,
+        "save_total_limit": null,
+        "seed": 42
+      },
+      "purpose": "initial run with the handed-over config",
+      "endedAt": "2026-12-19T14:15:27.505Z",
+      "outcome": "replaced"
+    },
+    {
+      "n": 2,
+      "startedAt": "2026-12-19T14:15:27.505Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": null,
+        "per_device_train_batch_size": 16,
+        "gradient_accumulation_steps": 1,
+        "learning_rate": 0.002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": true,
+        "fp16": false,
+        "gradient_checkpointing": true,
+        "logging_steps": 10,
+        "eval_steps": 50,
+        "save_steps": 50,
+        "save_total_limit": null,
+        "seed": 42
+      },
+      "purpose": "relaunch after Tirion repair of crash:code_error",
+      "endedAt": "2026-12-19T14:17:30.046Z",
+      "outcome": "replaced"
+    },
+    {
+      "n": 3,
+      "startedAt": "2026-12-19T14:17:30.046Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": null,
+        "per_device_train_batch_size": 16,
+        "gradient_accumulation_steps": 1,
+        "learning_rate": 0.002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": true,
+        "fp16": false,
+        "gradient_checkpointing": true,
+        "logging_steps": 10,
+        "eval_steps": 50,
+        "save_steps": 50,
+        "save_total_limit": null,
+        "seed": 42
+      },
+      "purpose": "relaunch after Tirion repair of crash:code_error",
+      "endedAt": "2026-12-19T14:18:56.177Z",
+      "outcome": "replaced"
+    },
+    {
+      "n": 4,
+      "startedAt": "2026-12-19T14:18:56.177Z",
+      "outputDir": "/content/run/out-4",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": null,
+        "per_device_train_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "learning_rate": 0.002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": true,
+        "fp16": false,
+        "gradient_checkpointing": true,
+        "logging_steps": 10,
+        "eval_steps": 50,
+        "save_steps": 50,
+        "save_total_limit": null,
+        "seed": 42
+      },
+      "purpose": "relaunch after crash:oom",
+      "endedAt": "2026-12-19T14:21:40.950Z",
+      "outcome": "replaced"
+    },
+    {
+      "n": 5,
+      "startedAt": "2026-12-19T14:21:40.950Z",
+      "outputDir": "/content/run/out-5",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 1024,
+        "per_device_train_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "learning_rate": 0.002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": true,
+        "fp16": false,
+        "gradient_checkpointing": true,
+        "logging_steps": 10,
+        "eval_steps": 50,
+        "save_steps": 50,
+        "save_total_limit": null,
+        "seed": 42
+      },
+      "purpose": "relaunch after crash:oom",
+      "endedAt": "2026-12-19T16:29:50.571Z",
+      "outcome": "replaced"
+    },
+    {
+      "n": 6,
+      "startedAt": "2026-12-20T07:29:13.856Z",
+      "outputDir": "/content/run/out-6",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 1024,
+        "per_device_train_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "learning_rate": 0.002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": true,
+        "fp16": false,
+        "gradient_checkpointing": true,
+        "logging_steps": 10,
+        "eval_steps": 50,
+        "save_steps": 50,
+        "save_total_limit": null,
+        "seed": 42
+      },
+      "purpose": "relaunch after stalled",
+      "endedAt": "2026-12-20T04:11:27.026Z",
+      "outcome": "finish"
+    }
+  ],
+  "maxStepSeen": 0,
+  "synced": [],
+  "incidents": [
+    {
+      "id": "inc-1",
+      "at": "2026-12-19T13:51:59.046Z",
+      "kind": "data_malformed_rows",
+      "detail": "57 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-2",
+      "at": "2026-12-19T13:51:59.046Z",
+      "kind": "data_schema_drift",
+      "detail": "82 rows",
+      "action": "normalized",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-3",
+      "at": "2026-12-19T13:51:59.046Z",
+      "kind": "data_eval_leakage",
+      "detail": "14 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-4",
+      "at": "2026-12-19T14:13:16.562Z",
+      "kind": "crash:code_error",
+      "step": 0,
+      "detail": "        report_to=[] |     ) | TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'warmup_ratio'",
+      "action": "tirion_repair",
+      "outcome": "Tirion session sess_b52dcf8083138537 changed mission/work/test_regression.py, mission/work/train.py; contract and regression tests pass. The bug was that `TrainingArguments` in the installed version of `transformers` does not accept `warmup_ratio` directly as an initialization argument (`TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'warmup_ratio'`). \n\nTo fix this, in `work/train.py` we stopped passing `warmup_ratio` directly to `TrainingArguments` and instead computed `warmup_steps = math.ceil(warmup_ratio * max_steps)` derived from the total training steps, passing `warmup_steps` instead while preserving the handed-over config values (`learning_rate 0.002`, `per_device_train_batch_size 16`, `gradi"
+    },
+    {
+      "id": "inc-5",
+      "at": "2026-12-19T14:16:51.428Z",
+      "kind": "crash:code_error",
+      "step": 0,
+      "detail": "        report_to=[] |     ) | TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'evaluation_strategy'",
+      "action": "tirion_repair",
+      "outcome": "Tirion session sess_3c99d4d8bf598186 changed mission/work/train.py; contract and regression tests pass. The bug was that the installed `transformers` version deprecated and removed `evaluation_strategy` in `TrainingArguments`, replacing it with `eval_strategy`. We replaced `evaluation_strategy=\"steps\"` with `eval_strategy=\"steps\"` in `work/train.py`. All contract tests pass successfully."
+    },
+    {
+      "id": "inc-6",
+      "at": "2026-12-19T14:18:56.177Z",
+      "kind": "crash:oom",
+      "step": 0,
+      "detail": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.81 GiB. GPU 0 has a total capacity of 14.56 GiB of which 767.81 MiB is free. Including non-PyTorch memory, this process has 13.81 GiB memory in use. Of the allocated memory 11.80 GiB is allocated by PyTorch, and 1.89 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_",
+      "action": "relaunch",
+      "outcome": "attempt 4 started"
+    },
+    {
+      "id": "inc-7",
+      "at": "2026-12-19T14:21:40.949Z",
+      "kind": "crash:oom",
+      "step": 0,
+      "detail": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 26.23 GiB. GPU 0 has a total capacity of 14.56 GiB of which 3.67 GiB is free. Including non-PyTorch memory, this process has 10.89 GiB memory in use. Of the allocated memory 9.49 GiB is allocated by PyTorch, and 1.27 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CO",
+      "action": "relaunch",
+      "outcome": "attempt 5 started"
+    },
+    {
+      "id": "inc-8",
+      "at": "2026-12-19T16:29:50.570Z",
+      "kind": "stalled",
+      "step": 0,
+      "detail": "",
+      "action": "relaunch",
+      "outcome": "attempt 6 started"
+    },
+    {
+      "id": "inc-9",
+      "at": "2026-12-20T04:11:27.026Z",
+      "kind": "budget_exhausted",
+      "step": 0,
+      "detail": "",
+      "action": "finish",
+      "outcome": "finish"
+    },
+    {
+      "id": "inc-10",
+      "at": "2026-12-20T06:39:01.123Z",
+      "kind": "budget_exhausted",
+      "step": 0,
+      "detail": "",
+      "action": "finish",
+      "outcome": "finish"
+    },
+    {
+      "id": "inc-11",
+      "at": "2026-12-20T06:58:24.795Z",
+      "kind": "budget_exhausted",
+      "step": 0,
+      "detail": "",
+      "action": "finish",
+      "outcome": "finish"
+    },
+    {
+      "id": "inc-12",
+      "at": "2026-12-20T07:29:17.561Z",
+      "kind": "budget_exhausted",
+      "step": 0,
+      "detail": "",
+      "action": "finish",
+      "outcome": "finish"
+    }
+  ],
+  "relaunchCounts": {
+    "crash:code_error": 2,
+    "crash:oom": 2,
+    "stalled": 1
+  },
+  "eventSeq": 9,
+  "applied": {
+    "ev-1": {
+      "eventId": "ev-1",
+      "status": "crashed",
+      "signature": "code_error",
+      "action": "tirion_repair",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Crash is a code_error at work/train.py:236, not a resource or data problem: TrainingArguments.__init__() raised TypeError on the unexpected keyword 'warmup_ratio' (this transformers build exposes warmup differently, e.g. warmup_steps / lr_scheduler_kwargs). Weights loaded fine (398/398), GPU never engaged (0 MB, 0% util), step 0, no checkpoints, so no config change can fix it — the call site must be repaired. This is the first attempt and relaunchCounts is empty, so a repair-and-relaunch is well within budget.",
+      "changes": {},
+      "done": false,
+      "repair": "Tirion session sess_b52dcf8083138537 changed mission/work/test_regression.py, mission/work/train.py; contract and regression tests pass. The bug was that `TrainingArguments` in the installed version of `transformers` does not accept `warmup_ratio` directly as an initialization argument (`TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'warmup_ratio'`). \n\nTo fix this, in `work/train.py` we stopped passing `warmup_ratio` directly to `TrainingArguments` and instead computed `warmup_steps = math.ceil(warmup_ratio * max_steps)` derived from the total training steps, passing `warmup_steps` instead while preserving the handed-over config values (`learning_rate 0.002`, `per_device_train_batch_size 16`, `gradi",
+      "repaired": true,
+      "attempt": 2
+    },
+    "ev-2": {
+      "eventId": "ev-2",
+      "status": "crashed",
+      "signature": "code_error",
+      "action": "tirion_repair",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Crash is a code_error in our own code: work/train.py:241 passes `evaluation_strategy` to TrainingArguments, which the installed transformers version no longer accepts (renamed to `eval_strategy`). The previous Tirion repair fixed the analogous `warmup_ratio` kwarg but missed this one; GPU never initialized (0 MB used, step 0), so no config change can fix it. crash:code_error has only 1 prior relaunch, so a repair is within budget.",
+      "changes": {},
+      "done": false,
+      "repair": "Tirion session sess_3c99d4d8bf598186 changed mission/work/train.py; contract and regression tests pass. The bug was that the installed `transformers` version deprecated and removed `evaluation_strategy` in `TrainingArguments`, replacing it with `eval_strategy`. We replaced `evaluation_strategy=\"steps\"` with `eval_strategy=\"steps\"` in `work/train.py`. All contract tests pass successfully.",
+      "repaired": true,
+      "attempt": 3
+    },
+    "ev-3": {
+      "eventId": "ev-3",
+      "status": "crashed",
+      "signature": "oom",
+      "action": "relaunch",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Crashed with CUDA OOM at step 0 during the first forward pass (rotary embedding in Qwen3 attention). The GPU (14.56 GiB) had 13.81 GiB in use with only 767 MiB free when a 1.81 GiB allocation failed. Gradient checkpointing and bf16 are already on, so the direct lever is the batch size: per_device_train_batch_size 16 -> 4 cuts activation memory ~4x, and gradient_accumulation_steps 1 -> 4 keeps the effective batch at 16 so training dynamics are unchanged. This is the first relaunch for the oom incident kind (relaunchCounts only shows crash:code_error: 2), so a relaunch is allowed.",
+      "changes": {
+        "per_device_train_batch_size": 4,
+        "gradient_accumulation_steps": 4
+      },
+      "done": false,
+      "attempt": 4,
+      "resumeFrom": "none"
+    },
+    "ev-4": {
+      "eventId": "ev-4",
+      "status": "crashed",
+      "signature": "oom",
+      "action": "relaunch",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Crash is OOM at step 0 with a single 26.23 GiB allocation inside scaled_dot_product_attention on a 14.56 GiB GPU. The config has max_seq_len unset (null), so an over-long sample produced a huge attention tensor; gradient_checkpointing and bf16 are already on and batch size is only 4, so the sequence length is the cause. Capping max_seq_len at 1024 bounds that allocation (~0.3 GiB at batch 4) without touching the effective batch (4x4=16) or the learning rate. This is the first oom relaunch, so no stop is required.",
+      "changes": {
+        "max_seq_len": 1024
+      },
+      "done": false,
+      "attempt": 5,
+      "resumeFrom": "none"
+    },
+    "ev-5": {
+      "eventId": "ev-5",
+      "status": "stalled",
+      "signature": "no_heartbeat",
+      "action": "relaunch",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is stalled with signature no_heartbeat: step 0, 0 MB GPU memory, 0% util, empty log tail and no checkpoints, so the process never got past startup and produced no diagnostics. The 'stalled' incident kind has had 0 relaunches (only crash:oom x2 and crash:code_error x2), so a relaunch is allowed. The current config is already the post-OOM-safe one (batch 4, grad accum 4, gradient checkpointing on, bf16), and nothing in the report points to a config cause, so no changes are made; relaunch fresh from scratch with 3.64h left.",
+      "changes": {},
+      "done": false,
+      "attempt": 6,
+      "resumeFrom": "none"
+    },
+    "ev-6": {
+      "eventId": "ev-6",
+      "status": "budget_exhausted",
+      "signature": "deadline",
+      "action": "finish",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is budget_exhausted with hoursLeft = -8.06 and no checkpoints or evals produced; the allowed action for this status is finish. Relaunch counts (crash:code_error 2, crash:oom 2, stalled 1) are all under 3, but the time budget is gone, so no further relaunch is possible.",
+      "changes": {},
+      "done": true
+    },
+    "ev-7": {
+      "eventId": "ev-7",
+      "status": "budget_exhausted",
+      "signature": "deadline",
+      "action": "finish",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is budget_exhausted with hoursLeft at -10.52 and no checkpoints or steps produced (step 0, maxStepSeen 0). The allowed action for this status is finish; relaunching is not possible since the time budget is already over, and no incident-kind relaunch count has hit the 3-restart limit (crash:code_error 2, crash:oom 2, stalled 1).",
+      "changes": {},
+      "done": true
+    },
+    "ev-8": {
+      "eventId": "ev-8",
+      "status": "budget_exhausted",
+      "signature": "deadline",
+      "action": "finish",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is budget_exhausted with hoursLeft at -10.85 and no checkpoints or synced artifacts; the only allowed action for this status is finish. The run never progressed past step 0 across 6 attempts (2 OOM crashes, 2 code-error crashes, 1 stall), so there is nothing to salvage and no further relaunches are possible within the remaining budget.",
+      "changes": {},
+      "done": true
+    },
+    "ev-9": {
+      "eventId": "ev-9",
+      "status": "budget_exhausted",
+      "signature": "deadline",
+      "action": "finish",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is budget_exhausted with hoursLeft at -11.36, so the time budget is fully spent and no further relaunches are permitted. Attempt 6 ran to completion (outcome: finish) and no checkpoints or evals were produced, but the allowed action for this status is finish.",
+      "changes": {},
+      "done": true
+    }
+  },
+  "comparisonLaunched": false,
+  "finished": true,
+  "plan": "**Night plan — QLoRA fine-tune, T4, resumed run**\n\n- **Stop and reconcile the clock first.** `hoursLeft` is **-11.33** — the budget is already blown before a step runs. Do not launch a fresh 2-epoch run. First job is to establish what already ran and report the overrun; the night's output is a decision, not a checkpoint.\n- **`resumed: true` means state exists.** Before touching anything, locate the prior checkpoint and confirm whether optimizer, scheduler, and epoch position were saved alongside the adapter weights. If only weights exist, a \"resume\" silently restarts the LR schedule — that would explain part of the overrun and would invalidate any comparison to the earlier run.\n- **Data shape:** 3011 rows across 27 intents is ~111 rows per intent on average, but averages hide skew. Check the per-intent histogram for empty or single-digit classes, and check the 11 categories for the same problem at the group level.\n- **Split integrity:** verify the train/eval split is stratified by intent and not leaking near-duplicate rows across the split. With 3011 rows, a handful of duplicates moves eval loss more than a hyperparameter does.\n- **Length check:** count how many rows exceed `max_seq_len: 1024` *after* the chat template is applied, not before. Template tokens count. Decide truncation vs. drop explicitly and log how many rows each choice affects.\n- **Biggest config risk — `bf16: true` on a T4.** T4 is Turing and has no bf16 support, and `fp16` is off. Expect a hard failure at load or first step, or a silent fallback that makes the run meaningless. This is the first thing the Builder should assert, not discover.\n- **Second risk — `learning_rate: 0.002`.** That is far above what QLoRA normally needs, and `lora_alpha: 32` on `lora_r: 16` scales adapter updates up further. On a resumed run it can push an already-settled model into a loss spike. Watch the first steps after resume for NaN or a loss jump above the pre-resume value.\n- **Third risk — `save_total_limit: null` with `save_steps: 25`.** At an effective batch of 16 (4 × 4 accum), 3011 rows is roughly 190 steps per epoch, ~380 for two — so ~15 checkpoints with no cap. Colab disk is the constraint, and a full disk mid-run kills the job you were trying to protect.\n- **`eval_steps: 25` and `save_steps: 25` are tight** for a T4. Each eval and save interrupts the step loop; on this GPU that overhead is a real fraction of wall time, and it compounds the overrun.\n- **Not a risk, but note it:** `lora_target_modules` covers attention only (q/k/v/o), no MLP projections. That is the conservative choice and fine for a first pass — just don't read a weak result as a data problem.\n- **What the Builder should keep in mind:** resume must restore optimizer, scheduler, RNG state, and epoch/step position — not just weights. Log gradient norm every step so a spike is attributable. Keep the eval set byte-identical across resumes. Save the adapter and the training state separately so a disk-pressure delete can't take both.\n- **What I'd watch, since I can't change the config:** bf16 support at startup, loss in the first steps after resume, disk free after each save, and elapsed-vs-remaining time at every eval. If the budget is still negative at the next checkpoint boundary, the right call is to stop at the best checkpoint and hand back, not to keep spending.",
+  "exhaustedModels": [
+    "gemini-3.6-flash"
+  ],
+  "dataReport": {
+    "total": 3011,
+    "kept": 2954,
+    "quarantined": 57,
+    "normalized": 82,
+    "duplicates": 0,
+    "leaked": 14,
+    "longest_kept_chars": 119946
+  },
+  "session": {
+    "name": "nightwatch",
+    "gpu": "Tesla T4",
+    "vramGb": 14.6,
+    "bf16": true,
+    "readyAt": "2026-12-20T07:29:13.840Z"
+  },
+  "evaluation": {
+    "evaluated": false,
+    "reason": "no finished attempt with checkpoints on a live GPU session"
+  },
+  "reportPath": "runs/night-2/morning-report.md"
+}

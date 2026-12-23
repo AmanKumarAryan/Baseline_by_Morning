@@ -1,0 +1,135 @@
+{"ts":"2026-12-22T01:15:17.848Z","shiftId":"submission-night-5","event":"night.started","budgetHours":8,"deadlineAt":"2026-12-22T09:15:17.835Z","rawRows":3011}
+{"ts":"2026-12-22T01:15:30.638Z","shiftId":"submission-night-5","event":"plan.recorded","chars":2471}
+{"ts":"2026-12-22T01:15:31.097Z","shiftId":"submission-night-5","event":"build.already_green","stage":"data_gate"}
+{"ts":"2026-12-22T01:15:33.109Z","shiftId":"submission-night-5","event":"incident","id":"inc-1","kind":"data_malformed_rows","detail":"57 rows"}
+{"ts":"2026-12-22T01:15:33.109Z","shiftId":"submission-night-5","event":"incident","id":"inc-2","kind":"data_schema_drift","detail":"82 rows"}
+{"ts":"2026-12-22T01:15:33.109Z","shiftId":"submission-night-5","event":"incident","id":"inc-3","kind":"data_eval_leakage","detail":"14 rows"}
+{"ts":"2026-12-22T01:15:33.109Z","shiftId":"submission-night-5","event":"data_gate.done","total":3011,"kept":2954,"quarantined":57,"normalized":82,"duplicates":0,"leaked":14,"longest_kept_chars":119946}
+{"ts":"2026-12-22T01:15:35.386Z","shiftId":"submission-night-5","event":"build.already_green","stage":"trainer"}
+{"ts":"2026-12-22T01:15:38.536Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T01:16:57.936Z","shiftId":"submission-night-5","event":"incident","id":"inc-4","kind":"gpu_unavailable","detail":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.\n"}
+{"ts":"2026-12-22T01:16:58.692Z","shiftId":"submission-night-5","event":"training.launch_failed","error":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T01:17:01.714Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-1","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T01:17:05.315Z","shiftId":"submission-night-5","event":"incident","id":"inc-4","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T01:17:06.036Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T01:18:24.984Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":10,"until":"2026-12-22T01:28:24.984Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T01:18:24.985Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-1","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T01:18:25.013Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T01:28:24.984Z","waitMin":10}
+{"ts":"2026-12-22T01:28:24.984Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-2","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T01:28:31.002Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-2","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T01:28:34.913Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-3","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T01:28:39.168Z","shiftId":"submission-night-5","event":"incident","id":"inc-5","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T01:28:39.968Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T01:29:57.763Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":20,"until":"2026-12-22T01:49:57.763Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T01:29:57.764Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-3","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T01:29:57.798Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T01:49:57.763Z","waitMin":20}
+{"ts":"2026-12-22T01:49:58.955Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-4","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T01:50:06.941Z","shiftId":"submission-night-5","event":"incident","id":"inc-6","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T01:50:07.404Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T01:51:27.232Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T02:21:27.232Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T01:51:27.233Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-4","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T01:51:27.269Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T02:21:27.232Z","waitMin":20}
+{"ts":"2026-12-22T02:11:27.271Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-5","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T02:11:33.759Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-5","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T02:11:33.799Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T02:21:27.232Z","waitMin":10}
+{"ts":"2026-12-22T02:21:27.231Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-6","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T02:21:34.080Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-6","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T02:21:35.275Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-7","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T02:21:38.446Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"session_lost","minutes":30,"until":"2026-12-22T02:51:38.446Z","reason":"Status is session_lost (Colab session 'nightwatch' not found, no checkpoints, step 0), but session_lost has already had 3 relaunches in a row, each ending in cooldown. Per policy, after 3 consecutive relaunches of the same incident kind the crew must pause before retrying, so I choose stop; the 10-30 minute pause gives the Colab session time to come back cleanly before a new_session attempt. No config changes are warranted since the failure is environmental, not training-related."}
+{"ts":"2026-12-22T02:21:38.447Z","shiftId":"submission-night-5","event":"incident","id":"inc-7","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T02:21:38.447Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-7","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T02:21:40.016Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T02:51:38.446Z","waitMin":20}
+{"ts":"2026-12-22T02:41:40.017Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-8","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T02:41:44.164Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-8","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T02:41:44.207Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T02:51:38.446Z","waitMin":10}
+{"ts":"2026-12-22T02:51:39.387Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-9","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T02:51:43.298Z","shiftId":"submission-night-5","event":"incident","id":"inc-8","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T02:51:43.758Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T02:53:04.381Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T03:23:04.381Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T02:53:04.382Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-9","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T02:53:05.936Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T03:23:04.381Z","waitMin":20}
+{"ts":"2026-12-22T03:13:05.937Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-10","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T03:13:12.365Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-10","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T03:13:13.906Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T03:23:04.381Z","waitMin":10}
+{"ts":"2026-12-22T03:23:05.291Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-11","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T03:23:07.881Z","shiftId":"submission-night-5","event":"incident","id":"inc-9","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T03:23:08.434Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T03:24:33.703Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T03:54:33.703Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T03:24:33.704Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-11","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T03:24:35.267Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T03:54:33.703Z","waitMin":20}
+{"ts":"2026-12-22T03:44:35.267Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-12","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T03:44:37.547Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-12","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T03:44:37.588Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T03:54:33.703Z","waitMin":10}
+{"ts":"2026-12-22T03:54:34.631Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-13","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T03:55:01.950Z","shiftId":"submission-night-5","event":"incident","id":"inc-10","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T03:55:02.527Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T03:56:23.625Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T04:26:23.625Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T03:56:23.625Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-13","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T03:56:23.669Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T04:26:23.625Z","waitMin":20}
+{"ts":"2026-12-22T04:16:23.671Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-14","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T04:16:32.939Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-14","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T04:16:33.041Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T04:26:23.625Z","waitMin":10}
+{"ts":"2026-12-22T04:26:24.915Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-15","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T04:26:30.205Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"session_lost","minutes":30,"until":"2026-12-22T04:56:30.205Z","reason":"Status is session_lost (Colab session 'nightwatch' not found, no checkpoints, step 0). The session_lost incident kind has already had 3 relaunches in a row, all ending in cooldown, so per policy I stop rather than immediately opening another session; the crew will pause 10-30 minutes and retry, which also gives the Colab runtime time to come back cleanly. No config changes are warranted since the failure is a lost session, not a training or memory issue."}
+{"ts":"2026-12-22T04:26:30.206Z","shiftId":"submission-night-5","event":"incident","id":"inc-11","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T04:26:30.209Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-15","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T04:26:32.496Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T04:56:30.205Z","waitMin":20}
+{"ts":"2026-12-22T04:46:32.498Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-16","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T04:46:57.464Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-16","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T04:46:59.728Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T04:56:30.205Z","waitMin":10}
+{"ts":"2026-12-22T04:56:31.466Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-17","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T04:56:42.878Z","shiftId":"submission-night-5","event":"incident","id":"inc-12","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T04:56:43.500Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T04:58:04.909Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T05:28:04.909Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T04:58:04.910Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-17","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T04:58:07.214Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T05:28:04.909Z","waitMin":20}
+{"ts":"2026-12-22T05:18:07.214Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-18","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T05:18:12.770Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-18","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T05:18:15.076Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T05:28:04.909Z","waitMin":10}
+{"ts":"2026-12-22T05:28:06.178Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-19","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T05:28:15.026Z","shiftId":"submission-night-5","event":"incident","id":"inc-13","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T05:28:15.643Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T05:29:35.919Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T05:59:35.919Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T05:29:35.920Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-19","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T05:29:36.005Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T05:59:35.919Z","waitMin":20}
+{"ts":"2026-12-22T05:49:36.007Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-20","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T05:49:46.315Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-20","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T05:49:48.691Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T05:59:35.919Z","waitMin":10}
+{"ts":"2026-12-22T05:59:37.186Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-21","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T05:59:48.624Z","shiftId":"submission-night-5","event":"incident","id":"inc-14","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T05:59:49.239Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T06:01:13.489Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T06:31:13.489Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T06:01:13.490Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-21","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T06:01:15.822Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T06:31:13.489Z","waitMin":20}
+{"ts":"2026-12-22T06:21:15.824Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-22","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T06:21:24.366Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-22","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T06:21:24.472Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T06:31:13.489Z","waitMin":10}
+{"ts":"2026-12-22T06:31:14.405Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-23","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T06:31:21.780Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"session_lost","minutes":30,"until":"2026-12-22T07:01:21.780Z","reason":"The Colab session 'nightwatch' is gone (exec exit 1, no result), so there is nothing to continue and no checkpoint to resume from. This is the 4th session_lost incident and the kind already has 3 relaunches in a row, all ending in cooldown; retrying a new session immediately would likely fail the same way. Stopping lets the crew pause 10-30 minutes before the next attempt, with ~2.7h still left in the night."}
+{"ts":"2026-12-22T06:31:21.781Z","shiftId":"submission-night-5","event":"incident","id":"inc-15","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T06:31:21.782Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-23","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T06:31:21.870Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T07:01:21.780Z","waitMin":20}
+{"ts":"2026-12-22T06:51:21.870Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-24","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T06:51:29.153Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-24","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T06:51:31.039Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T07:01:21.780Z","waitMin":10}
+{"ts":"2026-12-22T07:01:22.705Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-25","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T07:01:35.686Z","shiftId":"submission-night-5","event":"incident","id":"inc-16","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T07:01:36.171Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T07:02:56.755Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T07:32:56.755Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T07:02:56.756Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-25","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T07:02:58.599Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T07:32:56.755Z","waitMin":20}
+{"ts":"2026-12-22T07:22:58.599Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-26","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T07:23:06.047Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-26","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T07:23:07.944Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T07:32:56.755Z","waitMin":10}
+{"ts":"2026-12-22T07:32:56.754Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-27","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T07:33:01.970Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-27","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T07:33:06.608Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-28","attempt":1,"step":0,"signature":"session_lost"}
+{"ts":"2026-12-22T07:33:15.818Z","shiftId":"submission-night-5","event":"incident","id":"inc-17","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n"}
+{"ts":"2026-12-22T07:33:16.279Z","shiftId":"submission-night-5","event":"colab.new_session","session":"nightwatch","gpu":"T4"}
+{"ts":"2026-12-22T07:34:36.374Z","shiftId":"submission-night-5","event":"crew.cooldown_started","kind":"gpu_unavailable","minutes":30,"until":"2026-12-22T08:04:36.374Z","reason":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be tempor"}
+{"ts":"2026-12-22T07:34:36.374Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-28","action":"cooldown","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T07:34:38.314Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T08:04:36.374Z","waitMin":20}
+{"ts":"2026-12-22T07:54:38.315Z","shiftId":"submission-night-5","event":"watch.cooling_down","eventId":"ev-29","attempt":1,"step":0,"signature":"cooldown"}
+{"ts":"2026-12-22T07:54:48.603Z","shiftId":"submission-night-5","event":"recovery.applied","eventId":"ev-29","action":"continue","agentAccepted":true,"done":false}
+{"ts":"2026-12-22T07:54:50.610Z","shiftId":"submission-night-5","event":"crew.cooldown","until":"2026-12-22T08:04:36.374Z","waitMin":10}
+{"ts":"2026-12-22T08:04:37.332Z","shiftId":"submission-night-5","event":"watch.session_lost","eventId":"ev-30","attempt":1,"step":0,"signature":"session_lost"}

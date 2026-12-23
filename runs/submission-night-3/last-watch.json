@@ -1,0 +1,11 @@
+{
+  "eventId": "ev-10",
+  "status": "cooling_down",
+  "signature": "cooldown",
+  "attempt": 1,
+  "step": 644,
+  "checkpoints": [],
+  "evals": [],
+  "logTail": "",
+  "evidence": "pausing until 2026-12-20T17:53:53.169Z before trying again"
+}

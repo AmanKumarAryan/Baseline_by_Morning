@@ -1,0 +1,68 @@
+2026-12-20T09:24:18.517Z  night.started        budgetHours=6.5 deadlineAt=2026-12-20T15:54:18.507Z rawRows=3011
+2026-12-20T09:24:53.512Z  plan.recorded        chars=2775
+2026-12-20T09:24:54.892Z  build.already_green  stage=data_gate
+2026-12-20T09:24:57.701Z  incident             id=inc-1 kind=data_malformed_rows detail=57 rows
+2026-12-20T09:24:57.701Z  incident             id=inc-2 kind=data_schema_drift detail=82 rows
+2026-12-20T09:24:57.701Z  incident             id=inc-3 kind=data_eval_leakage detail=14 rows
+2026-12-20T09:24:57.701Z  data_gate.done       total=3011 kept=2954 quarantined=57 normalized=82 duplicates=0 leaked=14 longest_kept_chars=119946
+2026-12-20T09:24:58.051Z  build.already_green  stage=trainer
+2026-12-20T09:25:02.420Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-20T09:25:45.503Z  colab.preflight      ready=true gpu=Tesla T4 vramGb=14.6 bf16=true diskFreeGb=112.3
+2026-12-20T09:25:49.036Z  training.launched    attempt=1 purpose=initial run with the handed-over config resumeFrom=none outputDir=/content/run/out-1 launched=true pid=1794 log=/content/run/train-1.log
+2026-12-20T09:33:00.896Z  watch.probe_failed   error=colab exec gave no result (exit 1, timed out): … │ │ 328 │ │ while True: │ │ ❱ 329 │ │ │ msg = next_message(client.get_iopub_msg, "output") │ │ 330 │ │ │ output_hook(msg) │ │
+2026-12-20T09:36:10.703Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-45 sizeMb=153
+2026-12-20T09:57:21.385Z  checkpoint.sync_failed attempt=1 checkpoint=checkpoint-75 error=colab exec gave no result (exit 1, timed out): … │ │ 328 │ │ while True: │ │ ❱ 329 │ │ │ msg = next_message(client.get_iopub_msg, "output") │ │ 330 │ │ │ output_hook(msg) │ │
+2026-12-20T09:57:21.390Z  watch.running        eventId=ev-1 attempt=1 step=78 loss=0.7970359325408936 signature=healthy
+2026-12-20T09:57:27.575Z  recovery.applied     eventId=ev-1 action=continue agentAccepted=true done=false
+2026-12-20T09:58:22.398Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-195 sizeMb=153
+2026-12-20T10:01:16.100Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-220 sizeMb=153
+2026-12-20T10:06:31.334Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-250 sizeMb=153
+2026-12-20T10:11:49.245Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-285 sizeMb=153
+2026-12-20T10:17:12.501Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-320 sizeMb=153
+2026-12-20T10:20:19.055Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-345 sizeMb=153
+2026-12-20T10:20:19.056Z  watch.running        eventId=ev-2 attempt=1 step=349 loss=0.6895703673362732 signature=healthy
+2026-12-20T10:20:37.467Z  recovery.applied     eventId=ev-2 action=continue agentAccepted=true done=false
+2026-12-20T10:23:47.161Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-370 sizeMb=153
+2026-12-20T10:28:56.424Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-400 sizeMb=153
+2026-12-20T10:34:30.711Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-440 sizeMb=153
+2026-12-20T10:39:41.128Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-470 sizeMb=153
+2026-12-20T10:42:52.409Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-495 sizeMb=153
+2026-12-20T10:42:52.409Z  watch.running        eventId=ev-3 attempt=1 step=500 loss=0.5000437498092651 signature=healthy
+2026-12-20T10:42:58.765Z  recovery.applied     eventId=ev-3 action=continue agentAccepted=true done=false
+2026-12-20T10:46:55.516Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-520 sizeMb=153
+2026-12-20T10:50:12.085Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-545 sizeMb=153
+2026-12-20T10:53:10.837Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-570 sizeMb=153
+2026-12-20T10:58:31.796Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-600 sizeMb=153
+2026-12-20T11:03:59.049Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-640 sizeMb=153
+2026-12-20T11:03:59.050Z  watch.running        eventId=ev-4 attempt=1 step=642 loss=0.5200438499450684 signature=healthy
+2026-12-20T11:04:03.439Z  recovery.applied     eventId=ev-4 action=continue agentAccepted=true done=false
+2026-12-20T11:08:06.488Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-665 sizeMb=153
+2026-12-20T11:12:07.660Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-690 sizeMb=153
+2026-12-20T11:16:07.245Z  checkpoint.synced    attempt=1 checkpoint=checkpoint-720 sizeMb=153
+2026-12-20T11:20:31.948Z  watch.finished       eventId=ev-5 attempt=1 step=740 loss=0 signature=exit_0
+2026-12-20T11:20:37.932Z  incident             id=inc-4 kind=finished step=740 detail={'eval_loss': '0.5709', 'eval_runtime': '64.96', 'eval_samples_per_second': '4.572', 'eval_steps_per_second': '0.585', 'epoch': '2'} | {'train_runtime': '6555', 'train_samples_per_second': '0.901', 'train_steps_per_second': '0.113', 'train…
+2026-12-20T11:20:44.253Z  training.launched    attempt=2 purpose=comparison run with half the learning rate resumeFrom=none outputDir=/content/run/out-2 launched=true pid=29810 log=/content/run/train-2.log
+2026-12-20T11:20:44.253Z  recovery.applied     eventId=ev-5 action=relaunch agentAccepted=true done=false
+2026-12-20T11:24:24.401Z  checkpoint.synced    attempt=2 checkpoint=checkpoint-10 sizeMb=153
+2026-12-20T11:30:17.800Z  checkpoint.synced    attempt=2 checkpoint=checkpoint-35 sizeMb=153
+2026-12-20T11:35:17.978Z  checkpoint.synced    attempt=2 checkpoint=checkpoint-70 sizeMb=153
+2026-12-20T11:45:07.015Z  checkpoint.sync_failed attempt=2 checkpoint=checkpoint-110 error=download of /content/sync/a2-checkpoint-110.tar failed: [colab] Download failed: HTTPSConnectionPool(host='8080-gpu-t4-s-ft-euw4b0-3bvvjvim1888s-b.europe-west4.prod.r.colab.dev', port=443): Read timed out.
+2026-12-20T11:45:07.015Z  watch.running        eventId=ev-6 attempt=2 step=111 loss=0.7768527865409851 signature=healthy
+2026-12-20T11:45:28.687Z  recovery.applied     eventId=ev-6 action=continue agentAccepted=true done=false
+2026-12-20T11:45:35.649Z  watch.session_lost   eventId=ev-7 attempt=2 step=740 signature=session_lost
+2026-12-20T11:45:44.647Z  incident             id=inc-5 kind=session_lost step=740 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.
+2026-12-20T11:45:45.270Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-20T11:47:05.497Z  recovery.applied     eventId=ev-7 action=new_session agentAccepted=true done=false
+2026-12-20T11:47:06.803Z  watch.session_lost   eventId=ev-8 attempt=2 step=740 signature=session_lost
+2026-12-20T11:47:17.168Z  incident             id=inc-6 kind=session_lost step=740 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.
+2026-12-20T11:47:17.819Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-20T11:48:38.840Z  recovery.applied     eventId=ev-8 action=new_session agentAccepted=true done=false
+2026-12-20T11:48:40.130Z  watch.session_lost   eventId=ev-9 attempt=2 step=740 signature=session_lost
+2026-12-20T11:48:50.625Z  incident             id=inc-7 kind=session_lost step=740 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.
+2026-12-20T11:48:51.261Z  colab.new_session    session=nightwatch gpu=T4
+2026-12-20T11:50:11.204Z  recovery.applied     eventId=ev-9 action=new_session agentAccepted=true done=false
+2026-12-20T11:50:13.372Z  watch.session_lost   eventId=ev-10 attempt=2 step=740 signature=session_lost
+2026-12-20T11:50:19.125Z  incident             id=inc-8 kind=session_lost step=740 detail=colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.
+2026-12-20T11:50:19.127Z  recovery.applied     eventId=ev-10 action=stop agentAccepted=true done=true
+2026-12-20T11:50:21.182Z  evaluate.probe_failed attempt=1 error=colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.
+2026-12-20T11:52:19.282Z  report.published     path=runs/submission-night-2/morning-report.md

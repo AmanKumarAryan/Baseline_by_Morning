@@ -1,0 +1,158 @@
+{
+  "runId": "submission-night-1",
+  "startedAt": "2026-12-20T08:28:27.397Z",
+  "endedAt": "2026-12-20T09:11:21.110Z",
+  "blocked": null,
+  "gpu": {
+    "name": "nightwatch",
+    "gpu": "Tesla T4",
+    "vramGb": 14.6,
+    "bf16": true,
+    "readyAt": "2026-12-20T08:29:39.637Z"
+  },
+  "data": {
+    "total": 3011,
+    "kept": 2954,
+    "quarantined": 57,
+    "normalized": 82,
+    "duplicates": 0,
+    "leaked": 14,
+    "longest_kept_chars": 119946
+  },
+  "build": {
+    "data_gate": {
+      "passed": true,
+      "tirionPasses": 0,
+      "sessions": []
+    },
+    "trainer": {
+      "passed": true,
+      "tirionPasses": 0,
+      "sessions": []
+    }
+  },
+  "tirionCalls": 0,
+  "attempts": [
+    {
+      "n": 1,
+      "purpose": "initial run with the handed-over config",
+      "resumeFrom": "none",
+      "outcome": "replaced",
+      "startedAt": "2026-12-20T08:29:40.456Z",
+      "endedAt": "2026-12-20T08:32:07.990Z"
+    },
+    {
+      "n": 2,
+      "purpose": "relaunch after crash:oom",
+      "resumeFrom": "none",
+      "outcome": "replaced",
+      "startedAt": "2026-12-20T08:32:07.990Z",
+      "endedAt": "2026-12-20T08:34:31.996Z"
+    },
+    {
+      "n": 3,
+      "purpose": "relaunch after crash:oom",
+      "resumeFrom": "none",
+      "outcome": "stop",
+      "startedAt": "2026-12-20T08:34:31.997Z",
+      "endedAt": "2026-12-20T09:11:19.029Z"
+    }
+  ],
+  "configChanges": [
+    {
+      "at": "2026-12-20T08:32:07.990Z",
+      "changes": {
+        "per_device_train_batch_size": 4,
+        "gradient_accumulation_steps": 16
+      },
+      "reason": "Crashed with CUDA OOM at step 0 during the forward pass (rotary embedding allocation failed with only ~768 MiB free of 14.56 GiB). The config uses per_device_train_batch_size=16 with gradient_accumulation_steps=1, which is far too large for a 4B model on a 15 GB GPU even with 4-bit loading and gradient checkpointing. This is the first OOM incident (no prior relaunches), so relaunch with the smallest safe fix: cut the batch size to 4 and raise gradient accumulation to 16, keeping the effective batch size at 64 unchanged. No code bug in work/ or lib/ is implicated (the traceback is entirely in transformers/torch), so tirion_repair is not warranted."
+    },
+    {
+      "at": "2026-12-20T08:34:31.996Z",
+      "changes": {
+        "max_seq_len": 1024,
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 32
+      },
+      "reason": "Crash is a CUDA OOM at step 0 inside SDPA attention: a single 26.23 GiB allocation on a 14.56 GiB GPU. max_seq_len is null, so sequences run at the model's full context and the attention tensor explodes. Capping max_seq_len to 1024 removes the root cause; halving the batch to 2 (grad accum 16->32, effective batch unchanged at 64) leaves headroom for the 4B model plus LoRA. This is only the 2nd OOM incident, so a relaunch is still warranted."
+    }
+  ],
+  "finalConfig": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_seq_len": 1024,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 32,
+    "learning_rate": 0.002,
+    "num_train_epochs": 2,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "bf16": true,
+    "fp16": false,
+    "gradient_checkpointing": true,
+    "logging_steps": 10,
+    "eval_steps": 25,
+    "save_steps": 25,
+    "save_total_limit": null,
+    "seed": 42
+  },
+  "incidents": [
+    {
+      "at": "2026-12-20T08:28:52.308Z",
+      "kind": "data_malformed_rows",
+      "step": null,
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "at": "2026-12-20T08:28:52.309Z",
+      "kind": "data_schema_drift",
+      "step": null,
+      "action": "normalized",
+      "outcome": "handled before training"
+    },
+    {
+      "at": "2026-12-20T08:28:52.309Z",
+      "kind": "data_eval_leakage",
+      "step": null,
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "at": "2026-12-20T08:32:07.988Z",
+      "kind": "crash:oom",
+      "step": 0,
+      "action": "relaunch",
+      "outcome": "attempt 2 started"
+    },
+    {
+      "at": "2026-12-20T08:34:31.996Z",
+      "kind": "crash:oom",
+      "step": 0,
+      "action": "relaunch",
+      "outcome": "attempt 3 started"
+    },
+    {
+      "at": "2026-12-20T09:11:19.028Z",
+      "kind": "stalled",
+      "step": 0,
+      "action": "stop",
+      "outcome": "stop"
+    }
+  ],
+  "maxStepSeen": 0,
+  "syncedCheckpoints": [],
+  "evaluation": {
+    "evaluated": false,
+    "reason": "no finished attempt with checkpoints on a live GPU session"
+  }
+}

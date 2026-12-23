@@ -1,0 +1,18 @@
+{"id":"inc-1","at":"2026-12-22T01:15:33.109Z","kind":"data_malformed_rows","detail":"57 rows","action":"removed from training set","outcome":"handled before training"}
+{"id":"inc-2","at":"2026-12-22T01:15:33.109Z","kind":"data_schema_drift","detail":"82 rows","action":"normalized","outcome":"handled before training"}
+{"id":"inc-3","at":"2026-12-22T01:15:33.109Z","kind":"data_eval_leakage","detail":"14 rows","action":"removed from training set","outcome":"handled before training"}
+{"id":"inc-4","at":"2026-12-22T01:16:57.936Z","kind":"gpu_unavailable","detail":"[colab] Creating session 'nightwatch'...\n\n[colab] Backend returned HTTP 503 while allocating T4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.\n","action":"launch will retry with a new session"}
+{"id":"inc-4","at":"2026-12-22T01:17:05.315Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-5","at":"2026-12-22T01:28:39.168Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-6","at":"2026-12-22T01:50:06.941Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-7","at":"2026-12-22T02:21:38.447Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"cooldown"}
+{"id":"inc-8","at":"2026-12-22T02:51:43.297Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-9","at":"2026-12-22T03:23:07.881Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-10","at":"2026-12-22T03:55:01.950Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-11","at":"2026-12-22T04:26:30.206Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"cooldown"}
+{"id":"inc-12","at":"2026-12-22T04:56:42.878Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-13","at":"2026-12-22T05:28:15.026Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-14","at":"2026-12-22T05:59:48.624Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-15","at":"2026-12-22T06:31:21.781Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"cooldown"}
+{"id":"inc-16","at":"2026-12-22T07:01:35.686Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}
+{"id":"inc-17","at":"2026-12-22T07:33:15.818Z","kind":"session_lost","step":0,"detail":"colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n","action":"new_session"}

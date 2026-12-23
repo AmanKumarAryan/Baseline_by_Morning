@@ -1,0 +1,11 @@
+{
+  "eventId": "ev-22",
+  "status": "budget_exhausted",
+  "signature": "deadline",
+  "attempt": 3,
+  "step": 410,
+  "checkpoints": [],
+  "evals": [],
+  "logTail": "",
+  "evidence": ""
+}

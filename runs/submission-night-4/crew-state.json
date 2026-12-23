@@ -1,0 +1,503 @@
+{
+  "runId": "submission-night-4",
+  "startedAt": "2026-12-21T16:21:33.036Z",
+  "deadlineAt": "2026-12-22T00:21:33.036Z",
+  "build": {
+    "data_gate": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    },
+    "trainer": {
+      "passes": 0,
+      "passed": true,
+      "sessions": []
+    }
+  },
+  "tirionCalls": 0,
+  "config": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_seq_len": 512,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "num_train_epochs": 2,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "bf16": false,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "logging_steps": 1,
+    "eval_steps": 25,
+    "save_steps": 5,
+    "save_total_limit": 2,
+    "seed": 42
+  },
+  "configHistory": [],
+  "attempts": [
+    {
+      "n": 1,
+      "startedAt": "2026-12-21T16:24:00.345Z",
+      "outputDir": "/content/run/out-1",
+      "resumeFrom": "none",
+      "config": {
+        "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "load_in_4bit": true,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "max_seq_len": 512,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "learning_rate": 0.0002,
+        "num_train_epochs": 2,
+        "warmup_ratio": 0.03,
+        "lr_scheduler_type": "cosine",
+        "bf16": false,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "logging_steps": 1,
+        "eval_steps": 25,
+        "save_steps": 5,
+        "save_total_limit": 2,
+        "seed": 42
+      },
+      "purpose": "initial run with the handed-over config"
+    }
+  ],
+  "maxStepSeen": 675,
+  "synced": [
+    {
+      "attempt": 1,
+      "name": "checkpoint-15",
+      "step": 15,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-15.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-45",
+      "step": 45,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-45.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-70",
+      "step": 70,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-70.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-95",
+      "step": 95,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-95.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-120",
+      "step": 120,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-120.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-395",
+      "step": 395,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-395.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-420",
+      "step": 420,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-420.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-445",
+      "step": 445,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-445.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-470",
+      "step": 470,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-470.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-495",
+      "step": 495,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-495.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-555",
+      "step": 555,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-555.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-590",
+      "step": 590,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-590.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-620",
+      "step": 620,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-620.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-645",
+      "step": 645,
+      "localPath": "runs/submission-night-4/checkpoints/a1-checkpoint-645.tar"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-1",
+      "at": "2026-12-21T16:22:40.772Z",
+      "kind": "data_malformed_rows",
+      "detail": "57 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-2",
+      "at": "2026-12-21T16:22:40.772Z",
+      "kind": "data_schema_drift",
+      "detail": "82 rows",
+      "action": "normalized",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-3",
+      "at": "2026-12-21T16:22:40.772Z",
+      "kind": "data_eval_leakage",
+      "detail": "14 rows",
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "id": "inc-4",
+      "at": "2026-12-21T18:21:03.786Z",
+      "kind": "session_lost",
+      "step": 675,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' appears to be lost (404/401). Cleaning up.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-5",
+      "at": "2026-12-21T18:33:02.325Z",
+      "kind": "session_lost",
+      "step": 675,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-6",
+      "at": "2026-12-21T18:54:52.081Z",
+      "kind": "session_lost",
+      "step": 675,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-7",
+      "at": "2026-12-21T19:26:18.883Z",
+      "kind": "session_lost",
+      "step": 675,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "cooldown",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-8",
+      "at": "2026-12-21T19:56:28.867Z",
+      "kind": "session_lost",
+      "step": 675,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-9",
+      "at": "2026-12-21T20:28:25.471Z",
+      "kind": "session_lost",
+      "step": 675,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    },
+    {
+      "id": "inc-10",
+      "at": "2026-12-21T21:00:24.470Z",
+      "kind": "session_lost",
+      "step": 675,
+      "detail": "colab exec gave no result (exit 1): [colab] Session 'nightwatch' not found.\n\n",
+      "action": "new_session",
+      "outcome": "cooldown"
+    }
+  ],
+  "relaunchCounts": {
+    "session_lost": 3,
+    "gpu_unavailable": 0
+  },
+  "eventSeq": 18,
+  "applied": {
+    "ev-1": {
+      "eventId": "ev-1",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is running and healthy: step 125 with a fresh heartbeat (53s), GPU at 100% utilization and 11.3/15.4 GB memory, train loss 0.762 and eval loss steadily improving (1.048 -> 0.832 -> 0.753 -> 0.716). Checkpoints through checkpoint-120 are saved and synced. No intervention needed.",
+      "changes": {},
+      "done": false
+    },
+    "ev-2": {
+      "eventId": "ev-2",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is running and healthy: step 275 with a fresh heartbeat (43s), GPU at 100% util and 11.3/15.4 GB memory, train loss around 0.58 and eval loss steadily improving (0.689 -> 0.629 over steps 125-250). No failure signature, no regression, no config change needed.",
+      "changes": {},
+      "done": false
+    },
+    "ev-3": {
+      "eventId": "ev-3",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is running and healthy: step 500 with fresh heartbeat (65s), GPU at 99% util and 11.3/15.4 GB memory, train loss 0.501, and eval loss steadily improving (0.6022 -> 0.5838 over steps 350-475). Checkpoints through 495 are saved and synced. No intervention needed; let the run proceed.",
+      "changes": {},
+      "done": false
+    },
+    "ev-4": {
+      "eventId": "ev-4",
+      "status": "running",
+      "signature": "healthy",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is running with a healthy signature: step 675 is advancing, train loss is 0.489, eval loss has improved monotonically from 0.5809 at step 525 to 0.5721 at step 650, GPU utilization is 98% with memory at 11.3/15.4 GB, and the heartbeat is fresh (65s). No config changes are warranted; let the run continue.",
+      "changes": {},
+      "done": false
+    },
+    "ev-5": {
+      "eventId": "ev-5",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The Colab session 'nightwatch' was lost (404/401) at step 675, not a training failure: no crash signature, no OOM, and the run was healthy before the session dropped. This is the first session_lost incident (no prior relaunches of this kind), so the right move is to start a fresh session and resume from the newest synced checkpoint (checkpoint-645) with the same config rather than pausing. 6 hours remain, so keeping training alive is preferred.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 10,
+      "until": "2026-12-21T18:32:22.918Z"
+    },
+    "ev-6": {
+      "eventId": "ev-6",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The Colab session 'nightwatch' disappeared (exit 1, session not found) at step 675 — an infrastructure loss, not a config or code fault. Training was healthy (reached step 675) and checkpoints 590/620/645 are already synced, so a fresh session can resume from checkpoint-645 with minimal loss. This is only the 1st session_lost incident, so retrying in a new session is appropriate; no config changes are warranted.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 20,
+      "until": "2026-12-21T18:54:22.698Z"
+    },
+    "ev-7": {
+      "eventId": "ev-7",
+      "status": "cooling_down",
+      "signature": "cooldown",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is cooling_down: the crew is deliberately pausing until 2026-12-21T18:54:22Z after two session_lost incidents (both handled with new_session). No training action is needed during the pause; checkpoints through checkpoint-645 are synced, so the next attempt can resume from there. No config change is warranted since the failure cause was session loss, not the training config.",
+      "changes": {},
+      "done": false
+    },
+    "ev-8": {
+      "eventId": "ev-8",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Colab session 'nightwatch' is gone (exit 1, session not found) while training was healthy at step 675 with checkpoints synced through checkpoint-645; this is an infrastructure loss, not a config or code fault, so no hyperparameter change is warranted. session_lost has only 2 prior relaunches (below the 3-in-a-row stop threshold) and 5.45h remain, so a fresh session resuming from checkpoint-645 keeps the night's progress alive.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 30,
+      "until": "2026-12-21T19:26:11.759Z"
+    },
+    "ev-9": {
+      "eventId": "ev-9",
+      "status": "cooling_down",
+      "signature": "cooldown",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is cooling_down: the crew is intentionally pausing until 2026-12-21T19:26:11.759Z after three consecutive session_lost incidents, each handled with new_session. The last attempt was running healthily (step 675, checkpoints 590/620/645 synced), there is no failure signature to fix, and the only allowed action for cooling_down is continue. No config changes are warranted; the crew should resume from the newest synced checkpoint when the pause ends.",
+      "changes": {},
+      "done": false
+    },
+    "ev-10": {
+      "eventId": "ev-10",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The Colab session 'nightwatch' is gone (exit 1, session not found), so the run at step 675 died with no live process. session_lost has already hit 3 consecutive relaunches (all new_session -> cooldown), so per policy the crew should pause 10-30 minutes before trying again rather than immediately spinning up another session. Progress is safe: checkpoint-645 is synced, so the next attempt can resume from it with the same config (fp16, batch 1 x grad accum 8, lr 2e-4).",
+      "changes": {},
+      "done": false,
+      "cooldownMin": 30,
+      "until": "2026-12-21T19:56:18.883Z"
+    },
+    "ev-11": {
+      "eventId": "ev-11",
+      "status": "cooling_down",
+      "signature": "cooldown",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is cooling_down: the crew is intentionally pausing until 2026-12-21T19:56:18.883Z after repeated session_lost incidents before its next attempt. The run itself was healthy (step 675, checkpoints 590/620/645 synced), so no config change is warranted; the correct action is to let the pause elapse and resume from the newest synced checkpoint.",
+      "changes": {},
+      "done": false
+    },
+    "ev-12": {
+      "eventId": "ev-12",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "The Colab session 'nightwatch' is gone (exec exit 1, session not found), but training itself was healthy: it reached step 675 with checkpoints synced through checkpoint-645. This is an infrastructure loss, not a config or code failure, so no config changes are needed. session_lost has 0 relaunches this night, and 4.42 hours remain, so the smallest fix is to start a fresh session and resume from the newest synced checkpoint (checkpoint-645) rather than stopping and wasting the night.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 30,
+      "until": "2026-12-21T20:27:50.989Z"
+    },
+    "ev-13": {
+      "eventId": "ev-13",
+      "status": "cooling_down",
+      "signature": "cooldown",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is cooling_down: the crew is intentionally pausing until 2026-12-21T20:27:50.989Z after a session_lost incident before its next attempt. The run itself was healthy (step 675, checkpoints synced through checkpoint-645), session_lost has only 1 relaunch (well under the 3-in-a-row stop threshold), and 4.06 hours remain, so no config change is warranted — just let the pause elapse and resume from the newest synced checkpoint.",
+      "changes": {},
+      "done": false
+    },
+    "ev-14": {
+      "eventId": "ev-14",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is session_lost: the Colab exec returned exit 1 with 'Session nightwatch not found', so the runtime died rather than the training code. The run itself was healthy (step 675, no failure signature, no eval regression) and synced checkpoints exist up to checkpoint-645, so a fresh session can resume from the newest synced checkpoint. This is only the 1st session_lost incident (relaunchCounts.session_lost = 1, below the 3-in-a-row threshold) and 3.89 hours remain, so restarting the session is the smallest change that keeps training alive; no config change is warranted since nothing in the config caused the loss.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 30,
+      "until": "2026-12-21T20:59:46.362Z"
+    },
+    "ev-15": {
+      "eventId": "ev-15",
+      "status": "cooling_down",
+      "signature": "cooldown",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is cooling_down: the crew is intentionally pausing until 2026-12-21T20:59:46Z after two session_lost incidents, and the only allowed action for this status is continue. The run reached step 675 with checkpoints synced through checkpoint-645, so progress is preserved for resume. session_lost has only had 2 relaunches (below the 3-in-a-row threshold), and no config change is warranted while paused; the handed-over config (fp16, batch 1 x grad accum 8, lr 2e-4) is unchanged.",
+      "changes": {},
+      "done": false
+    },
+    "ev-16": {
+      "eventId": "ev-16",
+      "status": "session_lost",
+      "signature": "session_lost",
+      "action": "cooldown",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is session_lost: the Colab exec returned exit 1 with 'Session nightwatch not found', so the runtime is gone rather than the training config being wrong. The run itself was healthy (step 675, checkpoints synced through checkpoint-645), and session_lost has only had 2 relaunches so far, below the 3-in-a-row threshold, so with 3.36h left the right move is to bring up a fresh session and resume from the newest synced checkpoint (checkpoint-645) instead of stopping and burning 10-30 minutes of cooldown. No config change is warranted: the failure is environmental, not OOM or divergence, so batch size, grad accumulation, LR and precision stay as handed over.",
+      "changes": {},
+      "done": false,
+      "sessionReady": false,
+      "cooldownMin": 30,
+      "until": "2026-12-21T21:31:45.185Z"
+    },
+    "ev-17": {
+      "eventId": "ev-17",
+      "status": "cooling_down",
+      "signature": "cooldown",
+      "action": "continue",
+      "agentAccepted": true,
+      "policyNote": "accepted",
+      "reason": "Status is cooling_down: the crew is deliberately pausing until 21:31:45Z after repeated session_lost incidents (3 in a row, all answered with new_session/cooldown). No training action is possible or needed during the pause; checkpoints 590/620/645 are synced, so the next attempt can resume from checkpoint-645. With 3 hours left, letting the pause elapse and retrying is the only option that keeps training alive.",
+      "changes": {},
+      "done": false
+    }
+  },
+  "comparisonLaunched": false,
+  "finished": false,
+  "plan": "**Overnight plan — QLoRA fine-tune, Qwen3-4B on T4, 8 hours left, fresh start (no checkpoint to resume)**\n\n1. **Data checks first, before any training:** scan all 3011 rows for empty/malformed records, duplicate prompts, and label consistency across the 11 categories and 27 intents.\n2. **Check class balance:** with 27 intents over 3011 rows, some intents are likely thin; note the distribution so we can tell later if the model just memorizes the majority classes.\n3. **Check token lengths:** measure the length distribution against max_seq_len 512; if many samples truncate, the labels may be cut off and training silently teaches noise.\n4. **Confirm a held-out eval split exists** — the config sets eval_steps, so the Builder must not train on the eval set; if no split was handed over, carve one out deterministically (seed 42) before starting.\n5. **Risky setting — save_steps 5:** with an effective batch of 8 (1 × 8 accumulation), that is a checkpoint every ~5 steps; on Colab disk this is heavy I/O and can fill storage despite save_total_limit 2. I'd watch disk usage and step time; if saving dominates, flag it rather than silently editing.\n6. **Risky setting — fp16 on T4:** bf16 is off and fp16 on is actually correct for a T4 (no bf16 support), but fp16 is prone to loss spikes and NaNs. Watch the first ~50 logged steps closely; a diverging loss curve is the main abort criterion.\n7. **Risky setting — eval_steps 25:** evaluation on a T4 is slow and will interrupt the step cadence; watch whether eval time meaningfully eats the budget.\n8. **Time budget:** 2 epochs over 3011 rows at effective batch 8 is roughly 750 steps total; measure steps/minute in the first 30 minutes and project finish time against the 8 hours — if it won't fit, report back rather than cutting epochs unilaterally.\n9. **Builder — gradient checkpointing is on:** ensure it's wired correctly with the 4-bit load (non-reentrant checkpointing) and verify GPU memory headroom after the first step; T4 has limited VRAM and batch size is already 1.\n10. **Builder — save adapters only, not full models:** LoRA r=16/alpha=32 means tiny adapters; full-model checkpoints would waste the disk that save_steps 5 already stresses.\n11. **Builder — log loss, grad norm, and memory every step** (logging_steps is 1, so use it): early NaN or spiking grad norm under fp16 is our signal to stop and report, not to keep grinding.\n12. **Builder — don't touch the config:** it's handed over; if anything looks wrong mid-run (disk, time, divergence), document it and surface it in the morning report instead of editing settings on the fly.",
+  "dataReport": {
+    "total": 3011,
+    "kept": 2954,
+    "quarantined": 57,
+    "normalized": 82,
+    "duplicates": 0,
+    "leaked": 14,
+    "longest_kept_chars": 119946
+  },
+  "session": {
+    "name": "nightwatch",
+    "gpu": "Tesla T4",
+    "vramGb": 14.6,
+    "bf16": true,
+    "readyAt": "2026-12-21T16:24:00.314Z"
+  },
+  "lastHeartbeat": {
+    "ts": 1797876376.8950598,
+    "step": 675,
+    "loss": 0.48875319957733154,
+    "learning_rate": 0.000004152318095313778,
+    "epoch": 1.825998645903859,
+    "gpu_mem_gb": 3.37
+  },
+  "cooldowns": 7,
+  "cooldownUntil": "2026-12-21T21:31:45.185Z"
+}

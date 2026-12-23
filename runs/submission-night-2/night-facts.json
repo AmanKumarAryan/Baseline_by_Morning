@@ -1,0 +1,270 @@
+{
+  "runId": "submission-night-2",
+  "startedAt": "2026-12-20T09:24:18.507Z",
+  "endedAt": "2026-12-20T11:50:22.773Z",
+  "blocked": null,
+  "gpu": {
+    "name": "nightwatch",
+    "gpu": "Tesla T4",
+    "vramGb": 14.6,
+    "bf16": true,
+    "readyAt": "2026-12-20T09:25:45.503Z"
+  },
+  "data": {
+    "total": 3011,
+    "kept": 2954,
+    "quarantined": 57,
+    "normalized": 82,
+    "duplicates": 0,
+    "leaked": 14,
+    "longest_kept_chars": 119946
+  },
+  "build": {
+    "data_gate": {
+      "passed": true,
+      "tirionPasses": 0,
+      "sessions": []
+    },
+    "trainer": {
+      "passed": true,
+      "tirionPasses": 0,
+      "sessions": []
+    }
+  },
+  "tirionCalls": 0,
+  "attempts": [
+    {
+      "n": 1,
+      "purpose": "initial run with the handed-over config",
+      "resumeFrom": "none",
+      "outcome": "finished",
+      "startedAt": "2026-12-20T09:25:45.550Z",
+      "endedAt": "2026-12-20T11:20:37.933Z"
+    },
+    {
+      "n": 2,
+      "purpose": "comparison run with half the learning rate",
+      "resumeFrom": "none",
+      "outcome": "stop",
+      "startedAt": "2026-12-20T11:20:37.936Z",
+      "endedAt": "2026-12-20T11:50:19.125Z"
+    }
+  ],
+  "configChanges": [
+    {
+      "at": "2026-12-20T11:20:37.933Z",
+      "changes": {
+        "learning_rate": 0.0001
+      },
+      "reason": "use the rest of the night for a lower learning-rate comparison run"
+    }
+  ],
+  "finalConfig": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "load_in_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "max_seq_len": 512,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "num_train_epochs": 2,
+    "warmup_ratio": 0.03,
+    "lr_scheduler_type": "cosine",
+    "bf16": false,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "logging_steps": 1,
+    "eval_steps": 25,
+    "save_steps": 5,
+    "save_total_limit": 2,
+    "seed": 42
+  },
+  "incidents": [
+    {
+      "at": "2026-12-20T09:24:57.701Z",
+      "kind": "data_malformed_rows",
+      "step": null,
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "at": "2026-12-20T09:24:57.701Z",
+      "kind": "data_schema_drift",
+      "step": null,
+      "action": "normalized",
+      "outcome": "handled before training"
+    },
+    {
+      "at": "2026-12-20T09:24:57.701Z",
+      "kind": "data_eval_leakage",
+      "step": null,
+      "action": "removed from training set",
+      "outcome": "handled before training"
+    },
+    {
+      "at": "2026-12-20T11:20:37.930Z",
+      "kind": "finished",
+      "step": 740,
+      "action": "finish",
+      "outcome": "attempt 2 started"
+    },
+    {
+      "at": "2026-12-20T11:45:44.647Z",
+      "kind": "session_lost",
+      "step": 740,
+      "action": "new_session",
+      "outcome": "new_session"
+    },
+    {
+      "at": "2026-12-20T11:47:17.168Z",
+      "kind": "session_lost",
+      "step": 740,
+      "action": "new_session",
+      "outcome": "new_session"
+    },
+    {
+      "at": "2026-12-20T11:48:50.624Z",
+      "kind": "session_lost",
+      "step": 740,
+      "action": "new_session",
+      "outcome": "new_session"
+    },
+    {
+      "at": "2026-12-20T11:50:19.125Z",
+      "kind": "session_lost",
+      "step": 740,
+      "action": "stop",
+      "outcome": "stop"
+    }
+  ],
+  "maxStepSeen": 740,
+  "syncedCheckpoints": [
+    {
+      "attempt": 1,
+      "name": "checkpoint-45",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-45.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-195",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-195.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-220",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-220.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-250",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-250.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-285",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-285.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-320",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-320.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-345",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-345.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-370",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-370.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-400",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-400.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-440",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-440.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-470",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-470.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-495",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-495.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-520",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-520.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-545",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-545.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-570",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-570.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-600",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-600.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-640",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-640.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-665",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-665.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-690",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-690.tar"
+    },
+    {
+      "attempt": 1,
+      "name": "checkpoint-720",
+      "localPath": "runs/submission-night-2/checkpoints/a1-checkpoint-720.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-10",
+      "localPath": "runs/submission-night-2/checkpoints/a2-checkpoint-10.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-35",
+      "localPath": "runs/submission-night-2/checkpoints/a2-checkpoint-35.tar"
+    },
+    {
+      "attempt": 2,
+      "name": "checkpoint-70",
+      "localPath": "runs/submission-night-2/checkpoints/a2-checkpoint-70.tar"
+    }
+  ],
+  "evaluation": {
+    "evaluated": false,
+    "reason": "no finished attempt with checkpoints on a live GPU session"
+  }
+}
