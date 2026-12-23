@@ -7,28 +7,13 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import tempfile
 from pathlib import Path
-
-
-def validate_path(p: Path | str | None) -> Path | None:
-    if p is None:
-        return None
-    resolved = Path(p).resolve()
-    allowed_roots = [
-        Path(__file__).resolve().parent.parent,
-        Path("/content").resolve(),
-        Path(tempfile.gettempdir()).resolve(),
-        Path("/tmp").resolve(),
-    ]
-    if not any(resolved.is_relative_to(root) for root in allowed_roots):
-        raise ValueError(f"Path outside allowed directories (mission folder or /content): {p}")
-    return resolved
 
 # Ensure lib in path for latest_checkpoint
 repo_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(repo_root))
 from lib import ckpt
+from lib.paths import validate_path
 
 
 def main() -> None:
