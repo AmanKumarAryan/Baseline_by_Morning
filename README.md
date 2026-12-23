@@ -50,7 +50,7 @@ To make the night realistic, `traps/seed.py` and the handed-over config plant pr
 | Run | Unattended | What happened |
 |---|---|---|
 | [`submission-night-9`](runs/submission-night-9/) | **6 h 19 min**, ended on its own with a report | Caught all 3 data traps. Trained to step 410 (loss 0.92 → 0.58). The free Colab GPU was lost 15 times; the crew opened new sessions, resumed from the step-360 checkpoint, paused and retried. 22 incidents, all handled. NVIDIA NIM failed 12 times; the fallback rules covered each. [Morning report](runs/submission-night-9/morning-report.md). |
-| [`submission-night-5`](runs/submission-night-5/) | 6 h 49 min | No free GPU all day (HTTP 503); the crew paused and retried. Ended on an LLM provider outage, which led to the model-fallback fix. |
+| [`submission-night-5`](runs/archive/submission-night-5/) | 6 h 49 min | No free GPU all day (HTTP 503); the crew paused and retried. Ended on an LLM provider outage, which led to the model-fallback fix. |
 | [`submission-night-2`](runs/submission-night-2/) | 3 h 24 min | **Full fine-tune, 740 steps, 2 epochs, eval loss 0.571.** Two OOM crashes fixed by the SRE (batch 16 → 4 → 1, sequence cap 1024 → 512). |
 | [`night-2`](runs/night-2/) | — | Tirion wrote the trainer, then **repaired two real `transformers` API breaks** during the run (`warmup_ratio`, `evaluation_strategy`). |
 

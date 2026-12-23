@@ -29,3 +29,6 @@ data/
 ml/
 requirements.txt
 runs/demo-customer-churn/
+runs/archive/*/checkpoints/
+runs/archive/*/mission.tar.gz
+runs/archive/*/.active
